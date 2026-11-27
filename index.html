@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth">
 <head>
-  <!-- Viewport configuration for full responsiveness across mobile, tablet, and desktop -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Security & privacy directives (strict CSP without unsafe-eval, safe referrer/permissions/type hints) -->
   <meta
     http-equiv="Content-Security-Policy"
     content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io mailto:tharaka.viraj7@gmail.com; upgrade-insecure-requests;"
@@ -15,20 +13,19 @@
     http-equiv="Permissions-Policy"
     content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
   />
-  <title>Tharaka Viraj Chathuranga — Ethical Hacking, Full-Stack AI & Hardware Lab</title>
+  <title>Tharaka Viraj Chathuranga — Cybersecurity, Full-Stack AI &amp; Hardware Engineering</title>
 
-  <!-- Load Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono for terminal/HUD precision -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
 
-  <!-- Three.js for interactive 3D security mesh & node lattice -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-  <!-- Tailwind Configuration & Dynamic Accent Theme Variables -->
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -41,9 +38,8 @@
           },
           colors: {
             accent: {
-              DEFAULT: 'var(--accent-color, #00f0ff)',
-              soft: 'var(--accent-soft, rgba(0, 240, 255, 0.14))',
-              glow: 'var(--accent-glow, rgba(0, 240, 255, 0.35))',
+              DEFAULT: 'var(--accent-primary, #38bdf8)',
+              secondary: 'var(--accent-secondary, #f59e0b)',
             },
           },
         },
@@ -53,59 +49,47 @@
 
   <style>
     :root {
-      --accent-color: #00f0ff;
-      --accent-secondary: #ff9e2c;
-      --accent-matrix: #00ff88;
-      --accent-soft: rgba(0, 240, 255, 0.14);
-      --accent-glow: rgba(0, 240, 255, 0.34);
-      --amber-glow: rgba(255, 158, 44, 0.28);
-      --motion-duration: 0.75s;
-      --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --surface-bg: #05070d;
-      --surface-card: rgba(10, 15, 26, 0.78);
-      --surface-border: rgba(0, 240, 255, 0.14);
+      --bg-base: #060911;
+      --bg-elevated: rgba(13, 19, 33, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.35);
+      --accent-primary: #38bdf8;
+      --accent-secondary: #f59e0b;
+      --accent-emerald: #10b981;
+      --accent-glow: rgba(56, 189, 248, 0.22);
+      --amber-glow: rgba(245, 158, 11, 0.18);
+      --motion-duration: 0.7s;
+      --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
       --tilt-intensity: 1;
     }
 
-    body.theme-matrix {
-      --accent-color: #00ff88;
-      --accent-secondary: #00f0ff;
-      --accent-soft: rgba(0, 255, 136, 0.14);
-      --accent-glow: rgba(0, 255, 136, 0.34);
-      --amber-glow: rgba(0, 240, 255, 0.24);
+    body.theme-emerald {
+      --accent-primary: #10b981;
+      --accent-secondary: #38bdf8;
+      --border-hover: rgba(16, 185, 129, 0.38);
+      --accent-glow: rgba(16, 185, 129, 0.22);
+      --amber-glow: rgba(56, 189, 248, 0.18);
     }
 
     body.theme-crimson {
-      --accent-color: #ff3b6b;
-      --accent-secondary: #ff9e2c;
-      --accent-soft: rgba(255, 59, 107, 0.15);
-      --accent-glow: rgba(255, 59, 107, 0.36);
-      --amber-glow: rgba(255, 158, 44, 0.28);
-    }
-
-    body.motion-snappy {
-      --motion-duration: 0.42s;
-      --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
-      --tilt-intensity: 1.05;
-    }
-
-    body.motion-fluid {
-      --motion-duration: 0.95s;
-      --motion-ease: cubic-bezier(0.19, 1, 0.22, 1);
-      --tilt-intensity: 1;
+      --accent-primary: #fb7185;
+      --accent-secondary: #f59e0b;
+      --border-hover: rgba(251, 113, 133, 0.38);
+      --accent-glow: rgba(251, 113, 133, 0.24);
+      --amber-glow: rgba(245, 158, 11, 0.18);
     }
 
     body.motion-calm {
-      --motion-duration: 0.55s;
-      --motion-ease: ease-out;
-      --tilt-intensity: 0.35;
+      --motion-duration: 0.5s;
+      --tilt-intensity: 0.25;
     }
 
     body {
       font-family: 'Inter', sans-serif;
-      background-color: var(--surface-bg);
-      color: #f1f5f9;
+      background-color: var(--bg-base);
+      color: #e2e8f0;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, h4, .font-display {
@@ -116,54 +100,15 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    .cyber-grid {
-      background-size: 52px 52px;
-      background-image:
-        linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 158, 44, 0.025) 1px, transparent 1px);
+    .architectural-dots {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
 
-    .hud-scanlines {
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0) 0px,
-        rgba(255, 255, 255, 0) 2px,
-        rgba(0, 240, 255, 0.035) 3px,
-        rgba(0, 240, 255, 0.035) 4px
-      );
-    }
-
-    @keyframes floatDualRim {
-      0%, 100% {
-        transform: translate3d(0px, 0px, 0) scale(1);
-      }
-      50% {
-        transform: translate3d(22px, -18px, 0) scale(1.05);
-      }
-    }
-
-    @keyframes pulseRing {
-      0% {
-        transform: scale(0.95);
-        opacity: 0.8;
-      }
-      70% {
-        transform: scale(1.5);
-        opacity: 0;
-      }
-      100% {
-        transform: scale(1.5);
-        opacity: 0;
-      }
-    }
-
-    @keyframes shimmerSweep {
-      0% {
-        transform: translateX(-130%) skewX(-18deg);
-      }
-      100% {
-        transform: translateX(250%) skewX(-18deg);
-      }
+    @keyframes pulseDot {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
     }
 
     @keyframes cursorBlink {
@@ -171,50 +116,37 @@
       50%, 100% { opacity: 0; }
     }
 
-    .animate-rim-left {
-      animation: floatDualRim 14s ease-in-out infinite;
-    }
-
-    .animate-rim-right {
-      animation: floatDualRim 17s ease-in-out infinite reverse;
-    }
-
-    .animate-pulse-ring {
-      animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    .animate-pulse-dot {
+      animation: pulseDot 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
     }
 
     .terminal-cursor {
       display: inline-block;
-      width: 8px;
-      height: 14px;
-      background: var(--accent-matrix);
+      width: 7px;
+      height: 13px;
+      background: var(--accent-primary);
       vertical-align: middle;
-      margin-left: 4px;
-      animation: cursorBlink 1.05s infinite;
+      margin-left: 5px;
+      border-radius: 1px;
+      animation: cursorBlink 1.1s infinite;
     }
 
-    .reveal-line {
-      overflow: hidden;
-      display: block;
-    }
-
-    .reveal-line-inner {
-      display: block;
-      transform: translateY(0%);
+    .reveal-item {
       opacity: 1;
-      transition: transform var(--motion-duration) var(--motion-ease),
-                  opacity var(--motion-duration) var(--motion-ease);
+      transform: translateY(0);
+      transition: opacity var(--motion-duration) var(--motion-ease),
+                  transform var(--motion-duration) var(--motion-ease);
       transition-delay: var(--delay, 0ms);
     }
 
-    .hero-animating .reveal-line-inner {
-      transform: translateY(112%);
+    .hero-animating .reveal-item {
       opacity: 0;
+      transform: translateY(18px);
     }
 
-    .hero-ready .reveal-line-inner {
-      transform: translateY(0%);
+    .hero-ready .reveal-item {
       opacity: 1;
+      transform: translateY(0);
     }
 
     .scroll-reveal {
@@ -228,7 +160,7 @@
 
     .scroll-reveal-pending {
       opacity: 0;
-      transform: translateY(26px);
+      transform: translateY(22px);
     }
 
     .scroll-reveal.is-visible {
@@ -236,32 +168,32 @@
       transform: translateY(0);
     }
 
-    .glass-card {
-      background: var(--surface-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--surface-border);
-      contain: layout style;
+    .surface-card {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
       transition: border-color 0.3s ease, box-shadow 0.3s ease, transform var(--motion-duration) var(--motion-ease);
     }
 
-    .glass-card:hover {
-      border-color: rgba(0, 240, 255, 0.32);
+    .surface-card:hover {
+      border-color: var(--border-hover);
       box-shadow:
-        0 20px 50px -16px rgba(0, 0, 0, 0.78),
-        -10px 0 28px -14px var(--accent-glow),
-        10px 0 28px -14px var(--amber-glow);
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+        0 24px 48px -16px rgba(0, 0, 0, 0.75),
+        0 0 32px -12px var(--accent-glow);
     }
 
     .tilt-card {
       position: relative;
       transform-style: preserve-3d;
       will-change: transform;
-      transition: transform 0.22s var(--motion-ease), box-shadow 0.3s ease, border-color 0.3s ease;
+      transition: transform 0.2s var(--motion-ease), box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
     .tilt-card.is-resetting {
-      transition: transform 0.6s var(--motion-ease), box-shadow 0.3s ease, border-color 0.3s ease;
+      transition: transform 0.55s var(--motion-ease), box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
     .tilt-sheen {
@@ -270,60 +202,16 @@
       inset: 0;
       border-radius: inherit;
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.3s ease;
       background: radial-gradient(
-        420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
-        rgba(0, 240, 255, 0.12),
-        rgba(255, 158, 44, 0.06) 45%,
-        transparent 75%
+        380px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 255, 255, 0.07),
+        transparent 70%
       );
     }
 
     .tilt-card:hover .tilt-sheen {
       opacity: 1;
-    }
-
-    .portrait-rim-frame {
-      position: relative;
-      box-shadow:
-        -14px 0 36px -10px rgba(0, 240, 255, 0.34),
-        14px 0 36px -10px rgba(255, 158, 44, 0.34),
-        0 24px 60px -15px rgba(0, 0, 0, 0.85);
-    }
-
-    .btn-sheen {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn-sheen::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
-      transform: translateX(-140%) skewX(-18deg);
-      pointer-events: none;
-    }
-
-    .btn-sheen:hover::after {
-      animation: shimmerSweep 0.75s var(--motion-ease) forwards;
-    }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #05070d;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(0, 240, 255, 0.22);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 158, 44, 0.42);
     }
 
     .nav-link {
@@ -336,9 +224,9 @@
       bottom: -6px;
       height: 2px;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent-color), var(--accent-secondary));
+      background: var(--accent-primary);
       border-radius: 9999px;
-      transition: width 0.3s var(--motion-ease);
+      transition: width 0.25s var(--motion-ease);
     }
     .nav-link.active {
       color: #ffffff;
@@ -349,20 +237,31 @@
 
     .field-error-text {
       margin-top: 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       color: #fda4af;
     }
 
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060911;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.4);
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .animate-rim-left,
-      .animate-rim-right,
-      .animate-pulse-ring,
+      .animate-pulse-dot,
       .terminal-cursor {
         animation: none !important;
       }
       .scroll-reveal,
-      .reveal-line-inner {
+      .reveal-item {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
@@ -371,327 +270,314 @@
   </style>
 </head>
 
-<body class="cyber-grid motion-fluid selection:bg-cyan-400/25 selection:text-white">
-  <div id="scroll-progress-bar" class="fixed top-0 left-0 h-[3px] z-50 transition-[width] duration-75" style="width: 0%; background: linear-gradient(90deg, var(--accent-color), var(--accent-matrix), var(--accent-secondary));"></div>
+<body class="architectural-dots selection:bg-sky-400/25 selection:text-white">
+  <!-- Top Reading Progress Line -->
+  <div
+    id="scroll-progress-bar"
+    class="fixed top-0 left-0 z-50 h-[2px] transition-[width] duration-75"
+    style="width: 0%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));"
+  ></div>
 
-  <canvas id="webgl-security-canvas" class="pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-80" aria-hidden="true"></canvas>
+  <!-- Ambient WebGL Topological Mesh -->
+  <canvas id="webgl-security-canvas" class="pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-55" aria-hidden="true"></canvas>
 
+  <!-- Subtle Radial Ambient Glows -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
     <div
-      class="animate-rim-left absolute -top-24 -left-24 h-[26rem] w-[26rem] rounded-full blur-[130px] opacity-25"
-      style="background: radial-gradient(circle, var(--accent-color), transparent 70%);"
+      class="absolute -top-32 left-1/4 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full blur-[150px] opacity-20"
+      style="background: radial-gradient(circle, var(--accent-primary), transparent 70%);"
     ></div>
     <div
-      class="animate-rim-right absolute top-[28%] -right-24 h-[28rem] w-[28rem] rounded-full blur-[135px] opacity-20"
+      class="absolute top-[35%] right-0 h-[28rem] w-[28rem] rounded-full blur-[150px] opacity-15"
       style="background: radial-gradient(circle, var(--accent-secondary), transparent 70%);"
     ></div>
   </div>
 
-  <header id="navbar" class="sticky top-0 z-40 w-full border-b border-cyan-400/10 bg-[#05070d]/80 backdrop-blur-xl transition-all duration-300">
+  <!-- Navigation Header -->
+  <header id="navbar" class="sticky top-0 z-40 w-full border-b border-white/[0.06] bg-[#060911]/80 backdrop-blur-xl transition-all duration-300">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-      <a href="#hero" class="group flex items-center gap-3 rounded-xl p-1 focus:outline-none focus:ring-2 focus:ring-cyan-400/50">
-        <span class="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-cyan-400/35 bg-[#090e1a] font-mono text-xs font-bold text-cyan-300 shadow-lg transition-transform duration-300 group-hover:scale-105">
+      <a href="#hero" class="group flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-400/50">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] font-display text-sm font-bold text-white shadow-inner transition-colors group-hover:border-sky-400/40 group-hover:text-sky-300">
           TV
         </span>
         <div class="leading-tight">
           <span class="block font-display text-sm font-bold tracking-tight text-white sm:text-base">Tharaka Viraj</span>
-          <span class="block font-mono text-[10px] font-medium text-emerald-400/90">root@kegalle-lab:~#</span>
+          <span class="block text-[11px] font-medium text-slate-400">Security · Full-Stack AI · Hardware</span>
         </div>
       </a>
 
-      <nav aria-label="Primary Navigation" class="hidden items-center gap-7 md:flex">
-        <a href="#about" data-nav-link="about" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition-colors">Operator</a>
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-8 md:flex">
+        <a href="#about" data-nav-link="about" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition-colors">Overview</a>
         <a href="#projects" data-nav-link="projects" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition-colors">Projects &amp; Labs</a>
-        <a href="#experience" data-nav-link="experience" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition-colors">Stack &amp; Ops</a>
+        <a href="#experience" data-nav-link="experience" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition-colors">Workflows</a>
         <a href="#contact" data-nav-link="contact" class="nav-link text-sm font-medium text-slate-400 hover:text-white transition-colors">Contact</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
         <button
-          id="motion-studio-toggle"
+          id="appearance-toggle"
           type="button"
-          class="flex items-center gap-2 rounded-xl border border-cyan-400/20 bg-white/[0.04] px-3 py-2 font-mono text-xs font-medium text-cyan-200 hover:border-cyan-400/45 hover:bg-white/[0.08] active:scale-[0.98] transition-all"
+          class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-xs font-medium text-slate-300 hover:border-white/20 hover:bg-white/[0.07] hover:text-white transition-all"
           aria-expanded="false"
-          aria-controls="motion-studio-drawer"
-          title="Customize Theme, 3D Motion & Replay"
+          aria-controls="appearance-drawer"
+          title="Customize Accent & Motion"
         >
-          <svg class="h-3.5 w-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0-1.414-1.414M7.05 7.05 5.636 5.636" />
+          <svg class="h-3.5 w-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2m10-10h-2M4 12H2m17.07-7.07-1.41 1.41M6.34 17.66l-1.41 1.41m14.14 0-1.41-1.41M6.34 6.34 4.93 4.93" />
           </svg>
-          <span class="hidden sm:inline">HUD &amp; 3D Lab</span>
+          <span class="hidden sm:inline">Theme</span>
         </button>
 
         <a
           href="#contact"
-          class="btn-sheen hidden items-center rounded-xl px-4 py-2 font-mono text-xs font-semibold text-slate-950 shadow-lg sm:inline-flex active:scale-[0.98] transition-transform"
-          style="background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));"
+          class="hidden items-center rounded-xl bg-white px-4 py-2 text-xs font-semibold text-slate-950 shadow-sm hover:bg-slate-200 active:scale-[0.98] transition-all sm:inline-flex"
         >
-          ./contact.sh
+          Start a Conversation
         </a>
 
         <button
           id="mobile-menu-btn"
           type="button"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/[0.09] md:hidden"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/[0.08] md:hidden"
           aria-label="Toggle Menu"
           aria-expanded="false"
         >
-          <svg id="mobile-menu-icon" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden border-t border-cyan-400/10 bg-[#070a12]/95 px-4 py-4 backdrop-blur-xl md:hidden">
-      <div class="flex flex-col space-y-2">
-        <a href="#about" class="mobile-nav-item rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white">Operator &amp; Portrait</a>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-white/[0.06] bg-[#060911]/95 px-4 py-4 backdrop-blur-xl md:hidden">
+      <div class="flex flex-col space-y-1.5">
+        <a href="#about" class="mobile-nav-item rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white">Overview &amp; Expertise</a>
         <a href="#projects" class="mobile-nav-item rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white">Projects &amp; Security Labs</a>
-        <a href="#experience" class="mobile-nav-item rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white">Hardware, Local AI &amp; Ops</a>
+        <a href="#experience" class="mobile-nav-item rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white">Operational Workflows</a>
         <a href="#contact" class="mobile-nav-item rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white">Contact</a>
       </div>
     </div>
   </header>
 
-  <div id="motion-studio-drawer" class="mx-auto hidden max-w-6xl px-4 pt-3 sm:px-6 lg:px-8">
-    <div class="glass-card rounded-2xl p-4 sm:p-5">
-      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">[HUD] Theme, 3D Mesh &amp; Motion Lab</p>
-          <p class="mt-0.5 text-xs text-slate-400">Tune cyber recon palette, 3D tilt/WebGL motion feel, or replay animations. (Adjust the theme and 3D motion as needed)</p>
+  <!-- Subtle Appearance Control Bar -->
+  <div id="appearance-drawer" class="mx-auto hidden max-w-6xl px-4 pt-3 sm:px-6 lg:px-8">
+    <div class="surface-card flex flex-wrap items-center justify-between gap-4 rounded-2xl px-4 py-3">
+      <div class="flex items-center gap-2 text-xs text-slate-400">
+        <span class="font-medium text-slate-200">Workspace Appearance</span>
+        <span class="hidden sm:inline">· Adjust accent palette and 3D motion intensity</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 text-xs">
+        <button
+          type="button"
+          data-cycle-3d
+          class="rounded-xl border border-sky-400/30 bg-sky-400/10 px-3 py-1.5 font-medium text-sky-200 hover:border-sky-400/60 hover:bg-sky-400/20 hover:text-white active:scale-95 transition-all"
+          title="Switch background 3D shape"
+        >
+          3D View ↻
+        </button>
+        <div class="flex items-center gap-1 rounded-xl border border-white/10 bg-black/30 p-1">
+          <button type="button" data-theme="default" class="theme-preset-btn rounded-lg bg-white/15 px-2.5 py-1 font-medium text-white transition-colors">Sky / Amber</button>
+          <button type="button" data-theme="emerald" class="theme-preset-btn rounded-lg px-2.5 py-1 font-medium text-slate-400 hover:text-white transition-colors">Emerald</button>
+          <button type="button" data-theme="crimson" class="theme-preset-btn rounded-lg px-2.5 py-1 font-medium text-slate-400 hover:text-white transition-colors">Crimson</button>
         </div>
-
-        <div class="flex flex-wrap items-center gap-3.5">
-          <div class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-black/40 p-1 font-mono text-xs">
-            <button type="button" data-theme="dual-rim" class="theme-preset-btn rounded-lg bg-cyan-400/20 px-2.5 py-1 font-medium text-cyan-200 transition-colors">Cyan/Amber</button>
-            <button type="button" data-theme="matrix" class="theme-preset-btn rounded-lg px-2.5 py-1 font-medium text-slate-400 hover:text-white transition-colors">Matrix</button>
-            <button type="button" data-theme="crimson" class="theme-preset-btn rounded-lg px-2.5 py-1 font-medium text-slate-400 hover:text-white transition-colors">Crimson</button>
-          </div>
-
-          <div class="flex items-center rounded-xl border border-white/10 bg-black/40 p-1 font-mono text-xs">
-            <button type="button" data-motion="snappy" class="motion-preset-btn rounded-lg px-2.5 py-1 font-medium text-slate-400 hover:text-white transition-colors">Snappy</button>
-            <button type="button" data-motion="fluid" class="motion-preset-btn rounded-lg bg-white/15 px-2.5 py-1 font-medium text-white transition-colors">Fluid</button>
-            <button type="button" data-motion="calm" class="motion-preset-btn rounded-lg px-2.5 py-1 font-medium text-slate-400 hover:text-white transition-colors">Calm</button>
-          </div>
-
-          <button
-            id="replay-animations-btn"
-            type="button"
-            class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-cyan-200 hover:bg-cyan-400/20 active:scale-95 transition-all"
-          >
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            Replay 3D/UI
-          </button>
-        </div>
+        <button
+          id="toggle-calm-motion"
+          type="button"
+          class="rounded-xl border border-white/10 bg-black/30 px-3 py-1.5 font-medium text-slate-300 hover:border-white/20 hover:text-white transition-colors"
+        >
+          Reduced Motion: Off
+        </button>
       </div>
     </div>
   </div>
 
   <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <section id="hero" class="relative pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28">
-      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-24 lg:pb-28">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-7">
-          <div class="reveal-line mb-5">
-            <span class="reveal-line-inner inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-cyan-400/25 bg-[#0a101d]/90 px-3.5 py-2 font-mono text-[11px] sm:text-xs font-medium text-cyan-200 backdrop-blur-md sm:justify-start sm:rounded-full sm:py-1.5" style="--delay: 40ms;">
-              <span class="relative flex h-2.5 w-2.5">
-                <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+          <div class="reveal-item mb-6" style="--delay: 40ms;">
+            <span class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-slate-300 backdrop-blur-md">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
               </span>
-              <span>THARAKA VIRAJ CHATHURANGA · KEGALLE, SRI LANKA</span>
-              <span id="security-perf-badge" class="rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300" title="CSP hardened, strict textContent DOM rendering, rate-limited form, DPR-capped Three.js & visibility pause active">
-                Security &amp; Perf Hardened
-              </span>
+              <span>Based in Kegalle, Sri Lanka · Available for Projects &amp; Diagnostics</span>
             </span>
           </div>
 
-          <h1 class="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
-            <span class="reveal-line">
-              <span class="reveal-line-inner" style="--delay: 120ms;">Ethical hacking,</span>
-            </span>
-            <span class="reveal-line">
-              <span class="reveal-line-inner" style="--delay: 200ms;">
-                full-stack AI &amp;
-                <span
-                  class="bg-clip-text text-transparent"
-                  style="background-image: linear-gradient(95deg, var(--accent-color) 0%, #ffffff 48%, var(--accent-secondary) 100%);"
-                >
-                  hardware craft.
-                </span>
-              </span>
+          <h1 class="reveal-item font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]" style="--delay: 110ms;">
+            Security engineering, full-stack AI &amp;
+            <span
+              class="bg-clip-text text-transparent"
+              style="background-image: linear-gradient(100deg, var(--accent-primary) 0%, #ffffff 55%, var(--accent-secondary) 100%);"
+            >
+              hardware systems.
             </span>
           </h1>
 
-          <div class="reveal-line mt-5 max-w-xl">
-            <p class="reveal-line-inner text-base leading-relaxed text-slate-300 sm:text-lg" style="--delay: 280ms;">
-              I'm <strong class="font-semibold text-white">Tharaka Viraj Chathuranga</strong> (<strong class="font-mono text-sm text-cyan-300">Tharaka</strong>) from <strong class="font-semibold text-amber-300">Kegalle, Sri Lanka</strong>—practicing ethical hacking in Kali Linux, HTB &amp; TryHackMe, engineering FastAPI &amp; local LLM tools, and repairing or building PCs, laptops, printers, GPUs, ESP32 &amp; Arduino circuits.
-            </p>
+          <p class="reveal-item mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg" style="--delay: 180ms;">
+            I'm <strong class="font-semibold text-slate-100">Tharaka Viraj Chathuranga</strong>—building Python FastAPI &amp; local LLM applications, practicing offensive &amp; network security across Kali Linux, HTB &amp; TryHackMe, and engineering component-level PC, laptop, printer &amp; GPU repairs alongside ESP32 and Arduino automation.
+          </p>
+
+          <div class="reveal-item mt-8 flex flex-wrap items-center gap-3.5" style="--delay: 250ms;">
+            <a
+              href="#projects"
+              class="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg active:scale-[0.98] transition-all"
+              style="background: linear-gradient(135deg, var(--accent-primary), #7dd3fc); box-shadow: 0 12px 28px -8px var(--accent-glow);"
+            >
+              <span>Explore Selected Work</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white hover:border-white/25 hover:bg-white/[0.08] active:scale-[0.98] transition-all"
+            >
+              <span>Get in Touch</span>
+            </a>
           </div>
 
-          <div class="reveal-line mt-7">
-            <div class="reveal-line-inner flex flex-wrap items-center gap-3.5" style="--delay: 360ms;">
-              <a
-                href="#projects"
-                class="btn-sheen inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-xl active:scale-[0.98] transition-all"
-                style="background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary)); box-shadow: 0 14px 32px -10px var(--accent-glow);"
-              >
-                <span>Explore Projects &amp; Labs</span>
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </a>
-
-              <a
-                href="#contact"
-                class="inline-flex items-center justify-center gap-2 rounded-2xl border border-amber-400/30 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-amber-200 hover:border-amber-400/60 hover:bg-amber-400/10 active:scale-[0.98] transition-all"
-              >
-                <span>Get In Touch</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="reveal-line mt-8 max-w-xl">
-            <div class="reveal-line-inner" style="--delay: 440ms;">
-              <div class="rounded-2xl border border-cyan-400/20 bg-[#060912]/90 p-3.5 font-mono text-xs shadow-lg backdrop-blur-md">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-2 text-[11px] text-slate-400">
-                  <span class="flex items-center gap-1.5 text-emerald-400">
-                    <span>●</span>
-                    <span>recon-shell // tharaka@kegalle (safe-diag)</span>
-                  </span>
-                  <div class="flex flex-wrap items-center gap-1">
-                    <button type="button" data-cmd="help" class="recon-cmd-btn rounded bg-white/[0.06] px-2 py-0.5 text-[10px] text-slate-200 hover:bg-white/15 transition-colors">help</button>
-                    <button type="button" data-cmd="whoami" class="recon-cmd-btn rounded bg-white/[0.06] px-2 py-0.5 text-[10px] text-cyan-200 hover:bg-cyan-400/20 transition-colors">whoami</button>
-                    <button type="button" data-cmd="labs" class="recon-cmd-btn rounded bg-white/[0.06] px-2 py-0.5 text-[10px] text-amber-200 hover:bg-amber-400/20 transition-colors">labs</button>
-                    <button type="button" data-cmd="stack" class="recon-cmd-btn rounded bg-white/[0.06] px-2 py-0.5 text-[10px] text-emerald-200 hover:bg-emerald-400/20 transition-colors">stack</button>
-                    <button type="button" data-cmd="security" class="recon-cmd-btn rounded bg-white/[0.06] px-2 py-0.5 text-[10px] text-cyan-200 hover:bg-cyan-400/20 transition-colors">security</button>
-                    <button type="button" data-cmd="perf" class="recon-cmd-btn rounded bg-white/[0.06] px-2 py-0.5 text-[10px] text-amber-200 hover:bg-amber-400/20 transition-colors">perf</button>
-                    <button type="button" data-cmd="clear" class="recon-cmd-btn rounded bg-white/[0.06] px-2 py-0.5 text-[10px] text-rose-200 hover:bg-rose-400/20 transition-colors">clear</button>
-                  </div>
+          <!-- Refined Interactive Diagnostic Console -->
+          <div class="reveal-item mt-10 max-w-xl" style="--delay: 320ms;">
+            <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#090d16]/95 shadow-2xl backdrop-blur-md">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] bg-white/[0.02] px-4 py-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                  <span class="ml-1.5 font-mono text-[11px] text-slate-400">tharaka@kegalle ~ interactive-profile</span>
                 </div>
-                <form id="recon-command-form" class="mt-2 flex items-center gap-2" autocomplete="off">
-                  <label for="recon-command-input" class="sr-only">Safe diagnostic terminal command</label>
-                  <span class="text-cyan-400 select-none">$</span>
+                <div class="flex flex-wrap items-center gap-1 font-mono">
+                  <button type="button" data-cmd="whoami" class="recon-cmd-btn rounded-md bg-white/[0.05] px-2 py-0.5 text-[10px] text-sky-300 hover:bg-sky-400/15 transition-colors">whoami</button>
+                  <button type="button" data-cmd="labs" class="recon-cmd-btn rounded-md bg-white/[0.05] px-2 py-0.5 text-[10px] text-emerald-300 hover:bg-emerald-400/15 transition-colors">labs</button>
+                  <button type="button" data-cmd="stack" class="recon-cmd-btn rounded-md bg-white/[0.05] px-2 py-0.5 text-[10px] text-amber-300 hover:bg-amber-400/15 transition-colors">stack</button>
+                  <button type="button" data-cmd="hardware" class="recon-cmd-btn rounded-md bg-white/[0.05] px-2 py-0.5 text-[10px] text-slate-300 hover:bg-white/15 transition-colors">hardware</button>
+                  <button type="button" data-cmd="security" class="recon-cmd-btn rounded-md bg-white/[0.05] px-2 py-0.5 text-[10px] text-slate-300 hover:bg-white/15 transition-colors">security</button>
+                  <button type="button" data-cmd="clear" class="recon-cmd-btn rounded-md bg-white/[0.05] px-2 py-0.5 text-[10px] text-slate-400 hover:bg-white/15 transition-colors">clear</button>
+                </div>
+              </div>
+
+              <div class="p-4 font-mono text-xs">
+                <form id="recon-command-form" class="flex items-center gap-2" autocomplete="off">
+                  <label for="recon-command-input" class="sr-only">Diagnostic profile command</label>
+                  <span class="text-sky-400 select-none">$</span>
                   <input
                     id="recon-command-input"
                     type="text"
                     maxlength="32"
-                    placeholder="Type help, whoami, labs, stack, security, perf, clear..."
-                    class="w-full bg-transparent font-mono text-[11px] text-cyan-100 placeholder-slate-500 focus:outline-none"
+                    placeholder="Run whoami, labs, stack, hardware, security, or clear..."
+                    class="w-full bg-transparent text-xs text-slate-100 placeholder-slate-500 focus:outline-none"
                   />
-                  <button type="submit" class="rounded bg-cyan-400/15 px-2.5 py-0.5 text-[10px] font-semibold text-cyan-200 hover:bg-cyan-400/25 transition-colors">
-                    run
+                  <button type="submit" class="rounded-md border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[10px] font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
+                    Run
                   </button>
                 </form>
-                <div id="recon-terminal-output" class="mt-2 min-h-[42px] leading-relaxed text-slate-300" aria-live="polite">
-                  <span class="text-cyan-400">&gt;</span> <span id="recon-typed-line">safe-diag ready · Kali, HTB, TryHackMe, FastAPI, Ollama &amp; ESP32. Run 'help' or 'security'.</span><span class="terminal-cursor"></span>
+                <div id="recon-terminal-output" class="mt-2.5 min-h-[38px] leading-relaxed text-slate-300" aria-live="polite">
+                  <span class="text-slate-500">&gt;</span> <span id="recon-typed-line">System ready. Select a quick command above or type 'help' to inspect domains.</span><span class="terminal-cursor"></span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- Portrait Card -->
         <div class="lg:col-span-5">
-          <div class="reveal-line">
-            <div class="reveal-line-inner" style="--delay: 240ms;">
-              <div
-                id="hero-portrait-card"
-                class="tilt-card glass-card portrait-rim-frame rounded-3xl p-4 sm:p-5"
-                data-tilt-max="8"
-              >
-                <div class="tilt-sheen"></div>
+          <div class="reveal-item" style="--delay: 200ms;">
+            <div
+              id="hero-portrait-card"
+              class="tilt-card surface-card rounded-3xl p-4 sm:p-5"
+              data-tilt-max="6"
+            >
+              <div class="tilt-sheen"></div>
 
-                <div class="mb-3 flex items-center justify-between font-mono text-[11px]">
-                  <span class="flex items-center gap-1.5 text-cyan-300">
-                    <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
-                    OP_ID: TV-NY // KEGALLE
-                  </span>
-                  <span class="rounded-md border border-emerald-400/35 bg-emerald-400/10 px-2 py-0.5 text-emerald-300">
-                    OPERATOR ONLINE
-                  </span>
+              <div class="mb-3.5 flex items-center justify-between px-1 text-xs">
+                <span class="font-mono text-[11px] font-medium text-slate-400">KEGALLE, SRI LANKA</span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                  Active Lab
+                </span>
+              </div>
+
+              <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#05080f]">
+                <img
+                  id="hero-operator-portrait"
+                  src="34C122E1-0A37-43BE-945F-F9D04101DC6F.PNG"
+                  alt="Tharaka Viraj Chathuranga portrait"
+                  decoding="async"
+                  fetchpriority="high"
+                  class="h-[380px] w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.02] sm:h-[430px]"
+                />
+
+                <!-- Clean Architectural SVG Fallback if local PNG is absent -->
+                <div
+                  id="hero-portrait-fallback"
+                  class="hidden h-[380px] w-full flex-col items-center justify-center bg-gradient-to-b from-[#0b1220] to-[#060911] p-6 sm:h-[430px]"
+                  aria-hidden="true"
+                >
+                  <svg class="h-60 w-52" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="rimLeft" x1="20" y1="30" x2="120" y2="250" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1" />
+                      </linearGradient>
+                      <linearGradient id="rimRight" x1="220" y1="30" x2="120" y2="250" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9" />
+                        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.1" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="120" cy="126" r="88" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
+                    <path d="M36 258C42 206 76 182 120 182C164 182 198 206 204 258" fill="#0f172a" stroke="url(#rimLeft)" stroke-width="2" />
+                    <path d="M120 182C164 182 198 206 204 258" stroke="url(#rimRight)" stroke-width="2" />
+                    <rect x="102" y="152" width="36" height="34" rx="10" fill="#1e293b" />
+                    <ellipse cx="120" cy="112" rx="44" ry="52" fill="#0f172a" stroke="url(#rimLeft)" stroke-width="2" />
+                    <path d="M78 104C78 68 96 52 120 52C144 52 162 68 162 104" stroke="url(#rimRight)" stroke-width="2.5" stroke-linecap="round" />
+                    <rect x="82" y="96" width="34" height="20" rx="5" fill="#060911" stroke="#38bdf8" stroke-width="1.5" />
+                    <rect x="124" y="96" width="34" height="20" rx="5" fill="#060911" stroke="#f59e0b" stroke-width="1.5" />
+                    <line x1="116" y1="104" x2="124" y2="104" stroke="#cbd5e1" stroke-width="2" />
+                    <text x="120" y="234" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" letter-spacing="1.5">THARAKA VIRAJ</text>
+                  </svg>
                 </div>
 
-                <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#04060b]">
-                  <img
-                    id="hero-operator-portrait"
-                    src="34C122E1-0A37-43BE-945F-F9D04101DC6F.PNG"
-                    alt="Tharaka Viraj Chathuranga studio portrait with cyan and amber rim lighting"
-                    decoding="async"
-                    fetchpriority="high"
-                    class="h-[370px] w-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.03] sm:h-[420px]"
-                  />
+                <!-- Subtle Bottom Gradient Vignette -->
+                <div
+                  class="pointer-events-none absolute inset-0"
+                  style="background: linear-gradient(to top, rgba(6,9,17,0.96) 0%, rgba(6,9,17,0.35) 38%, transparent 100%);"
+                ></div>
 
-                  <div
-                    id="hero-portrait-fallback"
-                    class="hidden h-[370px] w-full flex-col items-center justify-center bg-gradient-to-b from-[#070d1a] via-[#060912] to-[#05070d] p-4 sm:h-[420px]"
-                    aria-hidden="true"
+                <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                  <div>
+                    <p class="font-display text-lg font-bold text-white">Tharaka Viraj Chathuranga</p>
+                    <p class="mt-0.5 text-xs text-slate-300">Cybersecurity · Full-Stack AI · Embedded Hardware</p>
+                  </div>
+                  <button
+                    id="cycle-3d-mesh-btn"
+                    type="button"
+                    data-cycle-3d
+                    class="pointer-events-auto shrink-0 rounded-xl border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md hover:border-sky-400/50 hover:text-white active:scale-95 transition-all"
+                    title="Switch background 3D shape"
                   >
-                    <svg class="h-64 w-56" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <linearGradient id="cyanRimGrad" x1="20" y1="30" x2="120" y2="250" gradientUnits="userSpaceOnUse">
-                          <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.95" />
-                          <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.15" />
-                        </linearGradient>
-                        <linearGradient id="amberRimGrad" x1="220" y1="30" x2="120" y2="250" gradientUnits="userSpaceOnUse">
-                          <stop offset="0%" stop-color="#ff9e2c" stop-opacity="0.95" />
-                          <stop offset="100%" stop-color="#ff9e2c" stop-opacity="0.15" />
-                        </linearGradient>
-                      </defs>
-                      <circle cx="120" cy="126" r="88" stroke="#00f0ff" stroke-opacity="0.16" stroke-dasharray="4 4" />
-                      <circle cx="120" cy="126" r="102" stroke="#ff9e2c" stroke-opacity="0.14" stroke-dasharray="2 6" />
-                      <path d="M36 258C42 206 76 182 120 182C164 182 198 206 204 258" fill="#0d1526" stroke="url(#cyanRimGrad)" stroke-width="2" />
-                      <path d="M120 182C164 182 198 206 204 258" stroke="url(#amberRimGrad)" stroke-width="2" />
-                      <rect x="102" y="152" width="36" height="34" rx="10" fill="#131d33" />
-                      <ellipse cx="120" cy="112" rx="44" ry="52" fill="#111a2e" stroke="url(#cyanRimGrad)" stroke-width="2" />
-                      <path d="M78 104C78 68 96 52 120 52C144 52 162 68 162 104" stroke="url(#amberRimGrad)" stroke-width="2.5" stroke-linecap="round" />
-                      <rect x="82" y="96" width="34" height="20" rx="5" fill="#050811" stroke="#00f0ff" stroke-width="1.6" />
-                      <rect x="124" y="96" width="34" height="20" rx="5" fill="#050811" stroke="#ff9e2c" stroke-width="1.6" />
-                      <line x1="116" y1="104" x2="124" y2="104" stroke="#e2e8f0" stroke-width="2" />
-                      <path d="M82 118C84 150 99 165 120 165C141 165 156 150 158 118" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="3 3" />
-                      <text x="120" y="232" text-anchor="middle" fill="#00f0ff" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">THARAKA VIRAJ // HUD</text>
-                    </svg>
-                  </div>
-
-                  <div class="hud-scanlines pointer-events-none absolute inset-0 opacity-45"></div>
-                  <div
-                    class="pointer-events-none absolute inset-0"
-                    style="background: linear-gradient(90deg, rgba(0,240,255,0.12) 0%, transparent 26%, transparent 74%, rgba(255,158,44,0.14) 100%), linear-gradient(to top, rgba(5,7,13,0.95) 0%, rgba(5,7,13,0.45) 44%, transparent 100%);"
-                  ></div>
-
-                  <span class="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t-2 border-l-2 border-cyan-400/80"></span>
-                  <span class="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t-2 border-r-2 border-amber-400/80"></span>
-                  <span class="pointer-events-none absolute bottom-28 sm:bottom-20 left-3 h-3.5 w-3.5 sm:h-4 sm:w-4 border-b-2 border-l-2 border-cyan-400/80"></span>
-                  <span class="pointer-events-none absolute bottom-28 sm:bottom-20 right-3 h-3.5 w-3.5 sm:h-4 sm:w-4 border-b-2 border-r-2 border-amber-400/80"></span>
-
-                  <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
-                    <div>
-                      <p class="font-display text-base font-bold text-white">Tharaka Viraj Chathuranga</p>
-                      <p class="font-mono text-[11px] text-cyan-300">Kegalle, Sri Lanka · Security · Full-Stack · Hardware</p>
-                    </div>
-                    <button
-                      id="cycle-3d-mesh-btn"
-                      type="button"
-                      class="pointer-events-auto shrink-0 rounded-xl border border-cyan-400/35 bg-[#070b14]/85 px-3 py-1.5 font-mono text-[11px] font-semibold text-cyan-200 backdrop-blur-md hover:border-amber-400/50 hover:text-amber-200 active:scale-95 transition-all"
-                      title="Shift 3D WebGL Mesh Mode"
-                    >
-                      3D Mesh ↻
-                    </button>
-                  </div>
+                    3D View ↻
+                  </button>
                 </div>
+              </div>
 
-                <div class="mt-3.5 grid grid-cols-3 gap-2 text-center font-mono">
-                  <div class="rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-2.5">
-                    <p class="text-sm font-bold text-cyan-300">HTB / THM</p>
-                    <p class="text-[10px] text-slate-400">Kali &amp; NetSec</p>
-                  </div>
-                  <div class="rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-2.5">
-                    <p class="text-sm font-bold text-white">FastAPI AI</p>
-                    <p class="text-[10px] text-slate-400">Studio v1.3</p>
-                  </div>
-                  <div class="rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-2.5">
-                    <p class="text-sm font-bold text-amber-300">ESP32 / RF</p>
-                    <p class="text-[10px] text-slate-400">433MHz &amp; Repair</p>
-                  </div>
+              <div class="mt-3.5 grid grid-cols-3 gap-2.5 text-center">
+                <div class="rounded-xl border border-white/[0.06] bg-white/[0.02] px-2.5 py-2.5">
+                  <p class="font-display text-sm font-bold text-white">HTB / THM</p>
+                  <p class="mt-0.5 text-[11px] text-slate-400">Kali &amp; NetSec</p>
+                </div>
+                <div class="rounded-xl border border-white/[0.06] bg-white/[0.02] px-2.5 py-2.5">
+                  <p class="font-display text-sm font-bold text-sky-300">FastAPI AI</p>
+                  <p class="mt-0.5 text-[11px] text-slate-400">Studio v1.3</p>
+                </div>
+                <div class="rounded-xl border border-white/[0.06] bg-white/[0.02] px-2.5 py-2.5">
+                  <p class="font-display text-sm font-bold text-amber-300">ESP32 / RF</p>
+                  <p class="mt-0.5 text-[11px] text-slate-400">433MHz &amp; Repair</p>
                 </div>
               </div>
             </div>
@@ -700,13 +586,14 @@
       </div>
     </section>
 
-    <section id="about" class="py-20 sm:py-24 border-t border-cyan-400/10">
+    <!-- OVERVIEW & CAPABILITIES SECTION -->
+    <section id="about" class="border-t border-white/[0.07] py-20 sm:py-24">
       <div class="grid gap-12 lg:grid-cols-12">
         <div class="lg:col-span-5">
           <div class="scroll-reveal">
-            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-300">// 01. Operator Profile</span>
-            <div class="mt-3 flex items-center gap-4">
-              <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-cyan-400/35 bg-[#070d1a] shadow-md">
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-sky-400">01 · Overview</span>
+            <div class="mt-4 flex items-center gap-4">
+              <div class="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-[#0b1220]">
                 <img
                   id="about-operator-portrait"
                   src="34C122E1-0A37-43BE-945F-F9D04101DC6F.PNG"
@@ -717,7 +604,7 @@
                 />
                 <div
                   id="about-portrait-fallback"
-                  class="hidden h-full w-full items-center justify-center font-mono text-xs font-bold text-cyan-300"
+                  class="hidden h-full w-full items-center justify-center font-display text-sm font-bold text-sky-300"
                   aria-hidden="true"
                 >
                   TV
@@ -725,43 +612,43 @@
               </div>
               <div>
                 <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                  Code, circuits &amp; security labs.
+                  Systems, security &amp; hardware craft.
                 </h2>
-                <p class="font-mono text-xs text-amber-300">Kegalle, Sri Lanka · tharaka.viraj7@gmail.com</p>
+                <p class="mt-0.5 text-xs text-slate-400">Kegalle, Sri Lanka · tharaka.viraj7@gmail.com</p>
               </div>
             </div>
 
-            <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              I'm <strong class="font-semibold text-white">Tharaka Viraj Chathuranga</strong>—hands-on across ethical hacking labs, full-stack &amp; AI applications, component-level hardware repair, microcontroller robotics, and local LLM automation.
+            <p class="mt-5 text-sm leading-relaxed text-slate-300 sm:text-base">
+              I'm <strong class="font-semibold text-white">Tharaka Viraj Chathuranga</strong>—working across ethical hacking labs, full-stack &amp; AI software, component-level hardware diagnostics, microcontroller automation, and local LLM workflows.
             </p>
-            <p class="mt-3 text-sm leading-relaxed text-slate-400">
-              From troubleshooting PCs, laptops, printers, and GPUs in Kegalle to practicing network &amp; offensive security in Kali Linux, VirtualBox, Cisco Packet Tracer, Hack The Box, and TryHackMe, I enjoy building systems that work end-to-end. (My primary interest lies in creating new things through practical experimentation.)
+            <p class="mt-3.5 text-sm leading-relaxed text-slate-400">
+              From repairing PCs, laptops, printers, and GPUs in Kegalle to practicing network and offensive security in Kali Linux, VirtualBox, Cisco Packet Tracer, Hack The Box, and TryHackMe, I focus on practical engineering that solves real problems end-to-end.
             </p>
           </div>
 
-          <div class="mt-8 grid grid-cols-2 gap-4">
-            <div class="scroll-reveal glass-card rounded-2xl p-4" style="--stagger-delay: 80ms;">
+          <div class="mt-8 grid grid-cols-2 gap-3.5">
+            <div class="scroll-reveal surface-card rounded-2xl p-4" style="--stagger-delay: 60ms;">
               <div class="font-display text-2xl font-extrabold text-white sm:text-3xl">
-                <span class="counter-val" data-target="20">0</span><span class="text-cyan-300">+</span>
+                <span class="counter-val" data-target="20">0</span><span class="text-sky-400">+</span>
               </div>
               <p class="mt-1 text-xs text-slate-400">CV &amp; Resume Templates</p>
             </div>
 
-            <div class="scroll-reveal glass-card rounded-2xl p-4" style="--stagger-delay: 160ms;">
+            <div class="scroll-reveal surface-card rounded-2xl p-4" style="--stagger-delay: 120ms;">
               <div class="font-display text-2xl font-extrabold text-white sm:text-3xl">
-                <span class="counter-val" data-target="5">0</span><span class="text-amber-300">x</span>
+                <span class="counter-val" data-target="5">0</span><span class="text-amber-400">x</span>
               </div>
               <p class="mt-1 text-xs text-slate-400">Security &amp; Lab Platforms</p>
             </div>
 
-            <div class="scroll-reveal glass-card rounded-2xl p-4" style="--stagger-delay: 240ms;">
+            <div class="scroll-reveal surface-card rounded-2xl p-4" style="--stagger-delay: 180ms;">
               <div class="font-display text-2xl font-extrabold text-white sm:text-3xl">
-                <span class="counter-val" data-target="433">0</span><span class="text-cyan-300">MHz</span>
+                <span class="counter-val" data-target="433">0</span><span class="text-sky-400">MHz</span>
               </div>
               <p class="mt-1 text-xs text-slate-400">RF Gate &amp; ESP32 Builds</p>
             </div>
 
-            <div class="scroll-reveal glass-card rounded-2xl p-4" style="--stagger-delay: 320ms;">
+            <div class="scroll-reveal surface-card rounded-2xl p-4" style="--stagger-delay: 240ms;">
               <div class="font-display text-2xl font-extrabold text-white sm:text-3xl">
                 <span class="counter-val" data-target="3">0</span><span class="text-emerald-400">x</span>
               </div>
@@ -772,64 +659,56 @@
 
         <div class="lg:col-span-7">
           <div class="scroll-reveal mb-6">
-            <h3 class="font-display text-xl font-bold text-white">Core Domains &amp; Tooling</h3>
-            <p class="mt-0.5 text-xs text-slate-400">Ethical hacking &amp; networking, full-stack AI apps, bench/DIY hardware, and local AI automation</p>
+            <h3 class="font-display text-xl font-bold text-white">Core Engineering Domains</h3>
+            <p class="mt-1 text-xs text-slate-400">Security labs, full-stack AI applications, embedded hardware, and local AI automation</p>
           </div>
 
           <div id="skills-grid" class="grid gap-4 sm:grid-cols-2">
-            <div class="scroll-reveal glass-card group rounded-2xl p-5" style="--stagger-delay: 60ms;">
-              <div class="flex items-start justify-between">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 font-mono text-xs font-bold text-cyan-300 transition-transform duration-300 group-hover:scale-110">
-                  01
-                </div>
-                <span class="font-mono text-xs font-semibold text-emerald-400">SEC LABS</span>
+            <div class="scroll-reveal surface-card group rounded-2xl p-5" style="--stagger-delay: 60ms;">
+              <div class="flex items-center justify-between">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 font-mono text-xs font-semibold text-sky-300">01</span>
+                <span class="font-mono text-[11px] font-medium text-emerald-400">SECURITY LABS</span>
               </div>
               <h4 class="mt-4 font-display text-base font-bold text-white">Ethical Hacking &amp; Networking</h4>
-              <p class="mt-1 text-xs leading-relaxed text-slate-400">Kali Linux, VirtualBox, Cisco Packet Tracer, Hack The Box, and TryHackMe hands-on security &amp; routing labs.</p>
-              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
-                <div class="skill-bar h-full rounded-full transition-all duration-1000" data-width="91%" style="width: 0%; background: linear-gradient(90deg, var(--accent-color), var(--accent-matrix));"></div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Kali Linux, VirtualBox, Cisco Packet Tracer, Hack The Box, and TryHackMe hands-on security &amp; routing labs.</p>
+              <div class="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
+                <div class="skill-bar h-full rounded-full transition-all duration-1000" data-width="91%" style="width: 0%; background: var(--accent-primary);"></div>
               </div>
             </div>
 
-            <div class="scroll-reveal glass-card group rounded-2xl p-5" style="--stagger-delay: 120ms;">
-              <div class="flex items-start justify-between">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 font-mono text-xs font-bold text-amber-300 transition-transform duration-300 group-hover:scale-110">
-                  02
-                </div>
-                <span class="font-mono text-xs font-semibold text-cyan-300">FULL-STACK</span>
+            <div class="scroll-reveal surface-card group rounded-2xl p-5" style="--stagger-delay: 120ms;">
+              <div class="flex items-center justify-between">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 font-mono text-xs font-semibold text-amber-300">02</span>
+                <span class="font-mono text-[11px] font-medium text-sky-300">FULL-STACK AI</span>
               </div>
               <h4 class="mt-4 font-display text-base font-bold text-white">AI &amp; Web Applications</h4>
-              <p class="mt-1 text-xs leading-relaxed text-slate-400">VIRAJ AI STUDIO 1.3 (Python FastAPI, OpenRouter, NVIDIA NIM), 20-template CV builder, repair shop billing &amp; job cards, speed test &amp; private chat apps.</p>
-              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
-                <div class="skill-bar h-full rounded-full transition-all duration-1000" data-width="94%" style="width: 0%; background: linear-gradient(90deg, var(--accent-color), var(--accent-secondary));"></div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">VIRAJ AI STUDIO 1.3 (Python FastAPI, OpenRouter, NVIDIA NIM), 20-template CV builder, repair shop billing &amp; job cards, speed test &amp; private chat apps.</p>
+              <div class="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
+                <div class="skill-bar h-full rounded-full transition-all duration-1000" data-width="94%" style="width: 0%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));"></div>
               </div>
             </div>
 
-            <div class="scroll-reveal glass-card group rounded-2xl p-5" style="--stagger-delay: 180ms;">
-              <div class="flex items-start justify-between">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 font-mono text-xs font-bold text-cyan-300 transition-transform duration-300 group-hover:scale-110">
-                  03
-                </div>
-                <span class="font-mono text-xs font-semibold text-amber-300">HARDWARE</span>
+            <div class="scroll-reveal surface-card group rounded-2xl p-5" style="--stagger-delay: 180ms;">
+              <div class="flex items-center justify-between">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 font-mono text-xs font-semibold text-sky-300">03</span>
+                <span class="font-mono text-[11px] font-medium text-amber-300">HARDWARE</span>
               </div>
               <h4 class="mt-4 font-display text-base font-bold text-white">Repair &amp; ESP32 / Arduino IoT</h4>
-              <p class="mt-1 text-xs leading-relaxed text-slate-400">PC, laptop, printer &amp; GPU repair, ESP32 smart rover, Arduino 12V DC 433MHz RF gate controller, addressable RGB &amp; speaker enclosures.</p>
-              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
-                <div class="skill-bar h-full rounded-full transition-all duration-1000" data-width="93%" style="width: 0%; background: linear-gradient(90deg, var(--accent-secondary), var(--accent-color));"></div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">PC, laptop, printer &amp; GPU repair, ESP32 smart rover, Arduino 12V DC 433MHz RF gate controller, addressable RGB &amp; speaker enclosures.</p>
+              <div class="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
+                <div class="skill-bar h-full rounded-full transition-all duration-1000" data-width="93%" style="width: 0%; background: var(--accent-secondary);"></div>
               </div>
             </div>
 
-            <div class="scroll-reveal glass-card group rounded-2xl p-5" style="--stagger-delay: 240ms;">
-              <div class="flex items-start justify-between">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-400/10 font-mono text-xs font-bold text-emerald-300 transition-transform duration-300 group-hover:scale-110">
-                  04
-                </div>
-                <span class="font-mono text-xs font-semibold text-emerald-400">LOCAL AI</span>
+            <div class="scroll-reveal surface-card group rounded-2xl p-5" style="--stagger-delay: 240ms;">
+              <div class="flex items-center justify-between">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-400/10 font-mono text-xs font-semibold text-emerald-300">04</span>
+                <span class="font-mono text-[11px] font-medium text-emerald-400">LOCAL AI</span>
               </div>
               <h4 class="mt-4 font-display text-base font-bold text-white">Local LLMs &amp; n8n Pipelines</h4>
-              <p class="mt-1 text-xs leading-relaxed text-slate-400">Ollama, LM Studio, nanoGPT, n8n workflow automation, Piper TTS voice synthesis, and FFmpeg media processing.</p>
-              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
-                <div class="skill-bar h-full rounded-full transition-all duration-1000" data-width="90%" style="width: 0%; background: linear-gradient(90deg, var(--accent-matrix), var(--accent-color));"></div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Ollama, LM Studio, nanoGPT, n8n workflow automation, Piper TTS voice synthesis, and FFmpeg media processing.</p>
+              <div class="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
+                <div class="skill-bar h-full rounded-full transition-all duration-1000" data-width="90%" style="width: 0%; background: var(--accent-emerald);"></div>
               </div>
             </div>
           </div>
@@ -837,32 +716,33 @@
       </div>
     </section>
 
-    <section id="projects" class="py-20 sm:py-24 border-t border-cyan-400/10" style="contain: layout style;">
+    <!-- PROJECTS & LABS SECTION -->
+    <section id="projects" class="border-t border-white/[0.07] py-20 sm:py-24">
       <div class="scroll-reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-300">// 02. Projects, Security Labs &amp; Hardware</span>
+          <span class="font-mono text-xs font-medium uppercase tracking-widest text-sky-400">02 · Portfolio &amp; Labs</span>
           <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Selected builds &amp; lab work.
+            Selected builds &amp; technical work.
           </h2>
           <p class="mt-2 max-w-xl text-sm text-slate-400 sm:text-base">
-            Filter by track or click any card to inspect architecture notes, stack details, and reliability/security highlights.
+            Filter by engineering domain or open any card to view architecture notes, tooling stack, and reliability highlights.
           </p>
         </div>
 
-        <div id="project-filters" role="tablist" aria-label="Filter projects by category" class="flex flex-wrap gap-2 font-mono">
-          <button type="button" data-filter="All" class="filter-pill active rounded-full px-3.5 py-2 text-xs font-semibold transition-all" style="background: var(--accent-color); color: #05070d;">
+        <div id="project-filters" role="tablist" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="All" class="filter-pill active rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-slate-950 transition-all">
             All
           </button>
-          <button type="button" data-filter="AI & Full-Stack" class="filter-pill rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/[0.09] hover:text-white transition-all">
+          <button type="button" data-filter="AI & Full-Stack" class="filter-pill rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-white/[0.08] hover:text-white transition-all">
             AI &amp; Full-Stack
           </button>
-          <button type="button" data-filter="Ethical Hacking & NetSec" class="filter-pill rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/[0.09] hover:text-white transition-all">
+          <button type="button" data-filter="Ethical Hacking & NetSec" class="filter-pill rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-white/[0.08] hover:text-white transition-all">
             Ethical Hacking &amp; NetSec
           </button>
-          <button type="button" data-filter="Hardware & IoT" class="filter-pill rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/[0.09] hover:text-white transition-all">
+          <button type="button" data-filter="Hardware & IoT" class="filter-pill rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-white/[0.08] hover:text-white transition-all">
             Hardware &amp; IoT
           </button>
-          <button type="button" data-filter="Local AI & Automation" class="filter-pill rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/[0.09] hover:text-white transition-all">
+          <button type="button" data-filter="Local AI & Automation" class="filter-pill rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-white/[0.08] hover:text-white transition-all">
             Local AI &amp; Automation
           </button>
         </div>
@@ -871,27 +751,28 @@
       <div id="projects-grid" class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
-    <section id="experience" class="py-20 sm:py-24 border-t border-cyan-400/10" style="contain: layout style;">
+    <!-- OPERATIONAL WORKFLOWS & CAPABILITIES SECTION -->
+    <section id="experience" class="border-t border-white/[0.07] py-20 sm:py-24">
       <div class="grid gap-14 lg:grid-cols-12">
         <div class="lg:col-span-7">
           <div class="scroll-reveal">
-            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-300">// 03. Operational Tracks</span>
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-amber-400">03 · Operational Tracks</span>
             <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Security, AI &amp; Bench Workflows
             </h2>
           </div>
 
-          <div class="relative mt-8 space-y-6 before:absolute before:top-2 before:left-[15px] before:h-[calc(100%-16px)] before:w-[2px] before:bg-gradient-to-b before:from-cyan-400/60 before:via-amber-400/40 before:to-transparent">
+          <div class="relative mt-8 space-y-6 before:absolute before:top-2 before:left-[15px] before:h-[calc(100%-16px)] before:w-[1px] before:bg-gradient-to-b before:from-sky-400/50 before:via-amber-400/40 before:to-transparent">
             <div class="scroll-reveal relative pl-11" style="--stagger-delay: 80ms;">
-              <span class="absolute top-1.5 left-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-cyan-300/70 bg-[#05070d]">
-                <span class="h-2 w-2 rounded-full bg-cyan-300"></span>
+              <span class="absolute top-1.5 left-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-sky-400/60 bg-[#060911]">
+                <span class="h-2 w-2 rounded-full bg-sky-400"></span>
               </span>
-              <div class="glass-card rounded-2xl p-5">
+              <div class="surface-card rounded-2xl p-5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 class="font-display text-base font-bold text-white">Ethical Hacking &amp; Network Labs</h3>
-                  <span class="rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 font-mono text-[11px] text-cyan-200">Kali · HTB · THM</span>
+                  <span class="rounded-lg border border-sky-400/20 bg-sky-400/10 px-2.5 py-1 font-mono text-[11px] text-sky-300">Kali · HTB · THM</span>
                 </div>
-                <p class="mt-1 font-mono text-xs text-emerald-400">Kali Linux · VirtualBox · Cisco Packet Tracer · Hack The Box · TryHackMe</p>
+                <p class="mt-1.5 font-mono text-xs text-slate-400">Kali Linux · VirtualBox · Cisco Packet Tracer · Hack The Box · TryHackMe</p>
                 <p class="mt-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
                   Practicing ethical hacking methodologies, virtualized lab environments, network topology design in Cisco Packet Tracer, and challenge rooms on Hack The Box and TryHackMe.
                 </p>
@@ -899,15 +780,15 @@
             </div>
 
             <div class="scroll-reveal relative pl-11" style="--stagger-delay: 160ms;">
-              <span class="absolute top-1.5 left-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-amber-300/70 bg-[#05070d]">
-                <span class="h-2 w-2 rounded-full bg-amber-300"></span>
+              <span class="absolute top-1.5 left-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-amber-400/60 bg-[#060911]">
+                <span class="h-2 w-2 rounded-full bg-amber-400"></span>
               </span>
-              <div class="glass-card rounded-2xl p-5">
+              <div class="surface-card rounded-2xl p-5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 class="font-display text-base font-bold text-white">Full-Stack Web, FastAPI &amp; AI Apps</h3>
-                  <span class="rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1 font-mono text-[11px] text-amber-200">VIRAJ AI STUDIO 1.3</span>
+                  <span class="rounded-lg border border-amber-400/20 bg-amber-400/10 px-2.5 py-1 font-mono text-[11px] text-amber-300">VIRAJ AI STUDIO 1.3</span>
                 </div>
-                <p class="mt-1 font-mono text-xs text-cyan-300">Python FastAPI · OpenRouter · NVIDIA NIM · 20-Template CV · Billing · Speed &amp; Chat</p>
+                <p class="mt-1.5 font-mono text-xs text-slate-400">Python FastAPI · OpenRouter · NVIDIA NIM · 20-Template CV · Billing · Speed &amp; Chat</p>
                 <p class="mt-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
                   Building VIRAJ AI STUDIO 1.3 with Python FastAPI, OpenRouter, and NVIDIA NIM, plus a 20-Template CV &amp; Resume Builder, Repair Shop Billing &amp; Job Card System, Speed Test app, and Private Chat app.
                 </p>
@@ -915,15 +796,15 @@
             </div>
 
             <div class="scroll-reveal relative pl-11" style="--stagger-delay: 240ms;">
-              <span class="absolute top-1.5 left-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-emerald-400/70 bg-[#05070d]">
+              <span class="absolute top-1.5 left-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-emerald-400/60 bg-[#060911]">
                 <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
               </span>
-              <div class="glass-card rounded-2xl p-5">
+              <div class="surface-card rounded-2xl p-5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 class="font-display text-base font-bold text-white">Repair, ESP32/Arduino Hardware &amp; Local AI</h3>
-                  <span class="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 font-mono text-[11px] text-emerald-200">Kegalle, Sri Lanka</span>
+                  <span class="rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300">Kegalle, Sri Lanka</span>
                 </div>
-                <p class="mt-1 font-mono text-xs text-amber-300">PC/Laptop/Printer/GPU Repair · ESP32 Rover · 433MHz RF Gate · Ollama · n8n · FFmpeg</p>
+                <p class="mt-1.5 font-mono text-xs text-slate-400">PC/Laptop/Printer/GPU Repair · ESP32 Rover · 433MHz RF Gate · Ollama · n8n · FFmpeg</p>
                 <p class="mt-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
                   Handling PC, laptop, printer &amp; GPU repair, ESP32 smart rover &amp; Arduino 12V DC 433MHz RF gate + RGB + speaker enclosures, and local LLM / automation workflows via Ollama, LM Studio, nanoGPT, n8n, Piper TTS, and FFmpeg.
                 </p>
@@ -934,28 +815,28 @@
 
         <div class="lg:col-span-5">
           <div class="scroll-reveal">
-            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-300">// 04. Capabilities</span>
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-sky-400">04 · Services &amp; Collaboration</span>
             <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               How We Collaborate
             </h2>
           </div>
 
           <div class="mt-8 space-y-4">
-            <div class="scroll-reveal glass-card rounded-2xl p-5" style="--stagger-delay: 100ms;">
+            <div class="scroll-reveal surface-card rounded-2xl p-5" style="--stagger-delay: 100ms;">
               <h3 class="font-display text-base font-bold text-white">01 · Full-Stack &amp; AI Web Tools</h3>
               <p class="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
                 FastAPI backends, OpenRouter &amp; NVIDIA NIM AI studio workflows, 20-template CV builders, shop billing &amp; job card systems, speed tests, and private chat apps.
               </p>
             </div>
 
-            <div class="scroll-reveal glass-card rounded-2xl p-5" style="--stagger-delay: 180ms;">
+            <div class="scroll-reveal surface-card rounded-2xl p-5" style="--stagger-delay: 180ms;">
               <h3 class="font-display text-base font-bold text-white">02 · Device Repair &amp; Embedded Circuits</h3>
               <p class="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
                 PC, laptop, printer &amp; GPU diagnostics and repair alongside ESP32 smart rovers, Arduino 12V DC 433MHz RF gate automation, RGB lighting, and speaker enclosures.
               </p>
             </div>
 
-            <div class="scroll-reveal glass-card rounded-2xl p-5" style="--stagger-delay: 260ms;">
+            <div class="scroll-reveal surface-card rounded-2xl p-5" style="--stagger-delay: 260ms;">
               <h3 class="font-display text-base font-bold text-white">03 · Security Practice &amp; Local AI Ops</h3>
               <p class="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
                 Kali Linux, VirtualBox, Cisco Packet Tracer, Hack The Box &amp; TryHackMe lab practice plus Ollama, LM Studio, nanoGPT, n8n, Piper TTS, and FFmpeg automation.
@@ -966,55 +847,60 @@
       </div>
     </section>
 
-    <section id="contact" class="py-20 sm:py-24 border-t border-cyan-400/10" style="contain: layout style;">
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="border-t border-white/[0.07] py-20 sm:py-24">
       <div class="grid gap-10 lg:grid-cols-12">
         <div class="lg:col-span-5">
           <div class="scroll-reveal">
-            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-300">// 05. Direct Channel</span>
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-amber-400">05 · Contact</span>
             <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Reach Tharaka in Kegalle.
+              Let's build or troubleshoot together.
             </h2>
-            <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Available for full-stack &amp; AI app builds, PC, laptop, printer &amp; GPU repair, ESP32/Arduino hardware builds, security lab discussions, and n8n/Ollama/FFmpeg automation.
+            <p class="mt-3.5 text-sm leading-relaxed text-slate-400 sm:text-base">
+              Available for full-stack &amp; AI app builds, PC, laptop, printer &amp; GPU repair in Kegalle, ESP32/Arduino hardware builds, security lab discussions, and n8n/Ollama/FFmpeg automation.
             </p>
 
-            <div class="mt-6 rounded-2xl border border-cyan-400/20 bg-[#080d18]/90 p-4">
-              <p class="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-400">Encrypted / Direct Mail</p>
+            <div class="mt-6 surface-card rounded-2xl p-4">
+              <p class="text-xs font-medium text-slate-400">Direct Email</p>
               <div class="mt-2 flex items-center justify-between gap-2">
-                <a id="contact-email-link" href="mailto:tharaka.viraj7@gmail.com" class="truncate font-mono text-sm font-medium text-cyan-300 hover:text-amber-300 transition-colors">
+                <a id="contact-email-link" href="mailto:tharaka.viraj7@gmail.com" class="truncate font-mono text-sm font-medium text-sky-300 hover:text-white transition-colors">
                   <span id="contact-email-text">tharaka.viraj7@gmail.com</span>
                 </a>
                 <button
                   id="copy-email-btn"
                   type="button"
-                  class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-3 py-1.5 font-mono text-xs font-semibold text-cyan-200 hover:bg-cyan-400/20 active:scale-95 transition-all"
+                  class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/[0.1] active:scale-95 transition-all"
                 >
-                  <svg id="copy-icon" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
                   <span id="copy-btn-label">Copy</span>
                 </button>
               </div>
-              <p id="copy-feedback" class="mt-2 hidden font-mono text-xs font-medium text-emerald-400">Copied tharaka.viraj7@gmail.com to clipboard.</p>
+              <p id="copy-feedback" class="mt-2 hidden text-xs font-medium text-emerald-400">Copied tharaka.viraj7@gmail.com to clipboard.</p>
             </div>
 
-            <div class="mt-6 flex flex-wrap gap-2.5 font-mono">
-              <span class="rounded-xl border border-amber-400/25 bg-amber-400/10 px-4 py-2 text-xs font-medium text-amber-200">
-                📍 Kegalle, Sri Lanka
+            <div class="mt-5 flex flex-wrap gap-2.5 text-xs">
+              <span class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 font-medium text-slate-300">
+                <svg class="h-3.5 w-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Kegalle, Sri Lanka
               </span>
-              <a href="mailto:tharaka.viraj7@gmail.com" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400/40 hover:bg-white/[0.08] transition-all">
-                tharaka.viraj7@gmail.com ↗
+              <a href="mailto:tharaka.viraj7@gmail.com" class="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 font-medium text-slate-300 hover:border-white/20 hover:text-white transition-all">
+                Send Mail ↗
               </a>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-7">
-          <div class="scroll-reveal glass-card rounded-3xl p-6 sm:p-8" style="--stagger-delay: 120ms;">
+          <div class="scroll-reveal surface-card rounded-3xl p-6 sm:p-8" style="--stagger-delay: 120ms;">
             <form id="contact-form" class="space-y-4" novalidate>
               <div class="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label for="sender-name" class="block font-mono text-xs font-semibold text-slate-300">Your Name</label>
+                  <label for="sender-name" class="block text-xs font-medium text-slate-300">Your Name</label>
                   <input
                     id="sender-name"
                     name="name"
@@ -1023,13 +909,13 @@
                     required
                     aria-describedby="sender-name-error"
                     placeholder="Kasun Fernando"
-                    class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25 transition-all"
+                    class="mt-1.5 w-full rounded-xl border border-white/10 bg-[#05080f]/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20 transition-all"
                   />
                   <p id="sender-name-error" class="field-error-text hidden" role="alert"></p>
                 </div>
 
                 <div>
-                  <label for="sender-email" class="block font-mono text-xs font-semibold text-slate-300">Email Address</label>
+                  <label for="sender-email" class="block text-xs font-medium text-slate-300">Email Address</label>
                   <input
                     id="sender-email"
                     name="email"
@@ -1038,18 +924,18 @@
                     required
                     aria-describedby="sender-email-error"
                     placeholder="kasun@example.com"
-                    class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25 transition-all"
+                    class="mt-1.5 w-full rounded-xl border border-white/10 bg-[#05080f]/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20 transition-all"
                   />
                   <p id="sender-email-error" class="field-error-text hidden" role="alert"></p>
                 </div>
               </div>
 
               <div>
-                <label for="project-topic" class="block font-mono text-xs font-semibold text-slate-300">Scope / Track</label>
+                <label for="project-topic" class="block text-xs font-medium text-slate-300">Area of Inquiry</label>
                 <select
                   id="project-topic"
                   name="topic"
-                  class="mt-1.5 w-full rounded-xl border border-white/10 bg-[#080c16] px-4 py-3 text-sm text-white focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25 transition-all"
+                  class="mt-1.5 w-full rounded-xl border border-white/10 bg-[#070b14] px-4 py-3 text-sm text-white focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20 transition-all"
                 >
                   <option value="AI & Full-Stack">AI &amp; Full-Stack (VIRAJ AI STUDIO 1.3 / FastAPI / CV Builder / Billing)</option>
                   <option value="Ethical Hacking & NetSec">Ethical Hacking &amp; Networking (Kali / HTB / TryHackMe / Packet Tracer)</option>
@@ -1059,7 +945,7 @@
               </div>
 
               <div>
-                <label for="sender-message" class="block font-mono text-xs font-semibold text-slate-300">Message</label>
+                <label for="sender-message" class="block text-xs font-medium text-slate-300">Project or Inquiry Details</label>
                 <textarea
                   id="sender-message"
                   name="message"
@@ -1067,21 +953,21 @@
                   maxlength="1500"
                   required
                   aria-describedby="sender-message-error"
-                  placeholder="Describe your project, hardware repair, security lab topic, or automation workflow..."
-                  class="mt-1.5 w-full rounded-xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25 transition-all"
+                  placeholder="Tell me about your software project, hardware repair, security lab topic, or automation workflow..."
+                  class="mt-1.5 w-full rounded-xl border border-white/10 bg-[#05080f]/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20 transition-all"
                 ></textarea>
                 <p id="sender-message-error" class="field-error-text hidden" role="alert"></p>
               </div>
 
-              <div id="form-status-banner" role="status" aria-live="polite" class="hidden rounded-xl border px-4 py-3 font-mono text-xs font-medium transition-all"></div>
+              <div id="form-status-banner" role="status" aria-live="polite" class="hidden rounded-xl border px-4 py-3 text-xs font-medium transition-all"></div>
 
               <button
                 id="submit-contact-btn"
                 type="submit"
-                class="btn-sheen inline-flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-slate-950 shadow-xl active:scale-[0.99] transition-all sm:w-auto"
-                style="background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary)); box-shadow: 0 12px 30px -8px var(--accent-glow);"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg active:scale-[0.99] transition-all sm:w-auto"
+                style="background: linear-gradient(135deg, var(--accent-primary), #7dd3fc); box-shadow: 0 10px 25px -8px var(--accent-glow);"
               >
-                <span id="submit-btn-text">Dispatch Message</span>
+                <span id="submit-btn-text">Send Message</span>
                 <svg id="submit-btn-spinner" class="hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                   <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
@@ -1094,15 +980,14 @@
     </section>
   </main>
 
-  <footer class="border-t border-cyan-400/10 py-8 font-mono">
+  <footer class="border-t border-white/[0.07] py-8">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center text-xs text-slate-400 sm:flex-row sm:px-6 sm:text-left lg:px-8">
-      <p>© <span id="footer-year">2026</span> Tharaka Viraj Chathuranga — Kegalle, Sri Lanka · <a href="mailto:tharaka.viraj7@gmail.com" class="text-cyan-300 hover:text-amber-300 transition-colors">tharaka.viraj7@gmail.com</a></p>
-      <div class="flex items-center gap-5">
-        <a href="#hero" class="hover:text-white transition-colors">Top ↑</a>
-      </div>
+      <p>© <span id="footer-year">2026</span> Tharaka Viraj Chathuranga · Kegalle, Sri Lanka · <a href="mailto:tharaka.viraj7@gmail.com" class="text-slate-200 hover:text-sky-300 transition-colors">tharaka.viraj7@gmail.com</a></p>
+      <a href="#hero" class="font-medium text-slate-300 hover:text-white transition-colors">Back to top ↑</a>
     </div>
   </footer>
 
+  <!-- PROJECT CASE STUDY MODAL -->
   <div
     id="project-modal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md transition-opacity duration-200"
@@ -1110,16 +995,16 @@
     aria-modal="true"
     aria-labelledby="modal-project-title"
   >
-    <div id="project-modal-panel" class="glass-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8 scale-95 opacity-0 transition-all duration-300">
+    <div id="project-modal-panel" class="surface-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8 scale-95 opacity-0 transition-all duration-300">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <span id="modal-project-category" class="inline-block rounded-full px-3 py-1 font-mono text-xs font-semibold" style="background: var(--accent-soft); color: var(--accent-color);">Category</span>
+          <span id="modal-project-category" class="inline-block rounded-lg border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-xs font-medium text-sky-300">Category</span>
           <h3 id="modal-project-title" class="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">Project Title</h3>
         </div>
         <button
           id="close-modal-btn"
           type="button"
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-300 hover:bg-white/[0.12] hover:text-white transition-all"
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-300 hover:bg-white/[0.12] hover:text-white transition-all"
           aria-label="Close project details"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1128,33 +1013,33 @@
         </button>
       </div>
 
-      <div id="modal-project-banner" class="mt-6 flex h-44 items-center justify-center rounded-2xl border border-white/10 p-6 text-center">
+      <div id="modal-project-banner" class="mt-6 flex h-40 items-center justify-center rounded-2xl border border-white/10 p-6 text-center">
         <div>
-          <p id="modal-project-metric" class="font-display text-2xl font-extrabold text-white sm:text-3xl">Architecture Highlight</p>
-          <p id="modal-project-role" class="mt-1 font-mono text-xs font-medium text-cyan-200">Role &amp; Focus</p>
+          <p id="modal-project-metric" class="font-display text-xl font-extrabold text-white sm:text-2xl">Architecture Highlight</p>
+          <p id="modal-project-role" class="mt-1 font-mono text-xs font-medium text-slate-200">Role &amp; Focus</p>
         </div>
       </div>
 
       <p id="modal-project-description" class="mt-6 text-sm leading-relaxed text-slate-300 sm:text-base"></p>
 
       <div class="mt-6">
-        <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-300">Architecture &amp; Security/Reliability Notes</h4>
-        <ul id="modal-project-highlights" class="mt-3 space-y-2 text-sm text-slate-300"></ul>
+        <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">Architecture &amp; Reliability Notes</h4>
+        <ul id="modal-project-highlights" class="mt-3 space-y-2.5 text-sm text-slate-300"></ul>
       </div>
 
       <div class="mt-6">
-        <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">Tooling Stack</h4>
+        <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">Tooling Stack</h4>
         <div id="modal-project-tags" class="mt-2.5 flex flex-wrap gap-2 font-mono"></div>
       </div>
 
       <div class="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-white/[0.08] pt-5">
-        <button id="modal-secondary-close" type="button" class="rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 font-mono text-xs font-semibold text-slate-200 hover:bg-white/[0.1] transition-all">
+        <button id="modal-secondary-close" type="button" class="rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-white/[0.1] transition-all">
           Close
         </button>
-        <a id="modal-mail-cta" href="mailto:tharaka.viraj7@gmail.com" class="rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-4 py-2.5 font-mono text-xs font-semibold text-cyan-200 hover:bg-cyan-400/20 transition-all">
+        <a id="modal-mail-cta" href="mailto:tharaka.viraj7@gmail.com" class="rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 font-mono text-xs font-medium text-sky-300 hover:bg-white/[0.1] transition-all">
           tharaka.viraj7@gmail.com
         </a>
-        <a id="modal-contact-cta" href="#contact" class="btn-sheen rounded-xl px-5 py-2.5 font-mono text-xs font-bold text-slate-950" style="background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));">
+        <a id="modal-contact-cta" href="#contact" class="rounded-xl bg-white px-5 py-2.5 text-xs font-semibold text-slate-950 hover:bg-slate-200 transition-colors">
           Inquire Now
         </a>
       </div>
@@ -1170,7 +1055,6 @@
         el.textContent = String(text ?? '');
       }
 
-      /* Preserves intentional line breaks (\n, \r) inside multi-line messages while stripping control chars */
       function sanitizePlainText(input, maxLen = 200, preserveNewlines = false) {
         if (typeof input !== 'string') return '';
         let normalized = input.replace(/\r\n?/g, '\n');
@@ -1199,10 +1083,10 @@
           title: 'VIRAJ AI STUDIO 1.3',
           category: 'AI & Full-Stack',
           summary: 'Multi-provider AI studio powered by Python FastAPI, OpenRouter, and NVIDIA NIM for flexible model execution and studio workflows.',
-          metric: 'v1.3 FastAPI + OpenRouter + NVIDIA NIM',
+          metric: 'v1.3 · FastAPI + OpenRouter + NVIDIA NIM',
           role: 'Creator & Full-Stack AI Developer',
-          gradient: 'linear-gradient(135deg, rgba(0,240,255,0.28), rgba(255,158,44,0.22))',
-          description: 'Engineered VIRAJ AI STUDIO 1.3 with a Python FastAPI backend integrating OpenRouter and NVIDIA NIM providers, enabling structured prompting, model switching, and clean studio responsiveness.',
+          gradient: 'linear-gradient(135deg, rgba(56,189,248,0.22), rgba(245,158,11,0.18))',
+          description: 'Engineered VIRAJ AI STUDIO 1.3 with a Python FastAPI backend integrating OpenRouter and NVIDIA NIM providers, enabling structured prompting, model switching, and responsive studio execution.',
           highlights: [
             'Modular FastAPI backend routing requests across OpenRouter and NVIDIA NIM models.',
             'Environment-driven API key handling and error boundaries to protect credentials.',
@@ -1215,10 +1099,10 @@
           title: '20-Template CV Builder, Shop Billing, Speed Test & Private Chat',
           category: 'AI & Full-Stack',
           summary: 'Suite of practical web apps including a 20-Template CV & Resume Builder, Repair Shop Billing & Job Card System, Speed Test app, and Private Chat app.',
-          metric: '20 CV Templates + Billing + Speed & Chat',
+          metric: '20 CV Templates · Billing · Speed & Chat',
           role: 'Full-Stack Web & Systems Builder',
-          gradient: 'linear-gradient(135deg, rgba(0,255,136,0.24), rgba(0,240,255,0.22))',
-          description: 'Built multiple standalone web tools: a 20-template CV & Resume Builder with layout switching, a Repair Shop Billing & Job Card Management System for tracking service tickets and invoices, a Speed Test app, and a Private Chat app.',
+          gradient: 'linear-gradient(135deg, rgba(16,185,129,0.22), rgba(56,189,248,0.18))',
+          description: 'Built multiple standalone web tools: a 20-template CV & Resume Builder with instant layout switching, a Repair Shop Billing & Job Card Management System for service tickets and invoices, a Speed Test app, and a Private Chat app.',
           highlights: [
             '20 distinct CV/resume layouts with consistent data binding and clean print hierarchy.',
             'Job card intake, fault notes, parts/service totals, and billing records for repair counters.',
@@ -1233,8 +1117,8 @@
           summary: 'Hands-on security & networking labs using Kali Linux, VirtualBox, Cisco Packet Tracer, Hack The Box, and TryHackMe.',
           metric: 'Kali · VirtualBox · Packet Tracer · HTB · THM',
           role: 'Ethical Hacking & Networking Practitioner',
-          gradient: 'linear-gradient(135deg, rgba(0,240,255,0.3), rgba(0,255,136,0.2))',
-          description: 'Continuous lab practice covering Linux security tooling in Kali Linux, isolated virtual lab networks in VirtualBox, routing/switching simulations in Cisco Packet Tracer, and offensive/defensive challenges on Hack The Box and TryHackMe.',
+          gradient: 'linear-gradient(135deg, rgba(56,189,248,0.24), rgba(16,185,129,0.18))',
+          description: 'Continuous lab practice covering Linux security tooling in Kali Linux, isolated virtual lab networks in VirtualBox, routing and switching simulations in Cisco Packet Tracer, and offensive/defensive challenges on Hack The Box and TryHackMe.',
           highlights: [
             'Isolated network sandboxes in VirtualBox with Kali Linux and target lab machines.',
             'Network segmentation, routing, and packet-flow verification in Cisco Packet Tracer.',
@@ -1249,11 +1133,11 @@
           summary: 'Diagnostic and component-level repair workflows for desktops, laptops, printers, and graphics cards in Kegalle, Sri Lanka.',
           metric: 'PC · Laptop · Printer · GPU Diagnostics',
           role: 'Hardware Diagnostic & Repair Specialist',
-          gradient: 'linear-gradient(135deg, rgba(255,158,44,0.3), rgba(255,59,107,0.18))',
+          gradient: 'linear-gradient(135deg, rgba(245,158,11,0.24), rgba(251,113,133,0.16))',
           description: 'Hands-on hardware troubleshooting across PCs, laptops, printers, and GPUs—isolating power rails, thermal faults, display/GPU artifacts, and mechanical/feed issues before replacing or repairing components.',
           highlights: [
             'Systematic fault isolation across motherboards, GPUs, laptop power/cooling, and printer assemblies.',
-            'Thermal & reliability stress testing to verify stability under sustained load.',
+            'Thermal and reliability stress testing to verify stability under sustained load.',
             'Clear job-card documentation and transparent repair diagnostics.'
           ],
           tags: ['PC & Laptop Repair', 'Printer Repair', 'GPU Repair', 'Diagnostics']
@@ -1263,13 +1147,13 @@
           title: 'ESP32 Smart Rover & Arduino 12V 433MHz RF Gate + RGB/Audio',
           category: 'Hardware & IoT',
           summary: 'Custom ESP32 smart rover and Arduino 12V DC 433MHz RF gate controller paired with addressable RGB lighting and custom speaker enclosures.',
-          metric: 'ESP32 Rover + Arduino 12V 433MHz RF',
+          metric: 'ESP32 Rover · Arduino 12V 433MHz RF',
           role: 'Embedded Electronics & Maker Builder',
-          gradient: 'linear-gradient(135deg, rgba(255,158,44,0.28), rgba(0,240,255,0.22))',
+          gradient: 'linear-gradient(135deg, rgba(245,158,11,0.22), rgba(56,189,248,0.18))',
           description: 'Designed and wired embedded hardware builds including an ESP32 smart rover, an Arduino-controlled 12V DC 433MHz RF gate system, addressable RGB LED effects, and acoustic speaker enclosures.',
           highlights: [
             '12V DC relay/driver isolation for Arduino 433MHz RF gate control and fail-safe state handling.',
-            'ESP32 rover control and telemetry with modular sensor/actuator wiring.',
+            'ESP32 rover control and telemetry with modular sensor and actuator wiring.',
             'Addressable RGB controllers and custom speaker enclosures built with clean cable routing.'
           ],
           tags: ['ESP32 Smart Rover', 'Arduino 12V 433MHz', 'Addressable RGB', 'Speaker Enclosures']
@@ -1281,7 +1165,7 @@
           summary: 'Local inference and workflow automation stack combining Ollama, LM Studio, and nanoGPT with n8n, Piper TTS, and FFmpeg.',
           metric: 'Ollama · LM Studio · nanoGPT · n8n · FFmpeg',
           role: 'Local AI & Workflow Automation Builder',
-          gradient: 'linear-gradient(135deg, rgba(0,255,136,0.24), rgba(255,158,44,0.22))',
+          gradient: 'linear-gradient(135deg, rgba(16,185,129,0.22), rgba(245,158,11,0.18))',
           description: 'Built local AI and media automation pipelines using Ollama, LM Studio, and nanoGPT for local model inference, orchestrated with n8n automation nodes, Piper TTS speech generation, and FFmpeg audio/video processing.',
           highlights: [
             'Local LLM execution with Ollama, LM Studio, and nanoGPT for privacy and offline control.',
@@ -1300,26 +1184,23 @@
         'Local AI & Automation'
       ]);
 
-      const ALLOWED_THEMES = new Set(['dual-rim', 'matrix', 'crimson']);
-      const ALLOWED_MOTIONS = new Set(['snappy', 'fluid', 'calm']);
-
       const THEME_CONFIGS = {
-        'dual-rim': { bodyClass: '', meshPrimary: 0x00f0ff, meshSecondary: 0xff9e2c },
-        'matrix': { bodyClass: 'theme-matrix', meshPrimary: 0x00ff88, meshSecondary: 0x00f0ff },
-        'crimson': { bodyClass: 'theme-crimson', meshPrimary: 0xff3b6b, meshSecondary: 0xff9e2c }
+        default: { bodyClass: '', meshPrimary: 0x38bdf8, meshSecondary: 0xf59e0b },
+        emerald: { bodyClass: 'theme-emerald', meshPrimary: 0x10b981, meshSecondary: 0x38bdf8 },
+        crimson: { bodyClass: 'theme-crimson', meshPrimary: 0xfb7185, meshSecondary: 0xf59e0b }
       };
 
       const SAFE_RECON_COMMANDS = {
-        help: 'allowed cmds: help, whoami, labs, stack, security, perf, clear (safe diagnostic mode only)',
-        whoami: 'tharaka — Tharaka Viraj Chathuranga | Kegalle, Sri Lanka | tharaka.viraj7@gmail.com',
-        labs: 'active labs: Kali Linux, VirtualBox, Cisco Packet Tracer, Hack The Box, TryHackMe',
-        stack: 'builds: VIRAJ AI STUDIO 1.3 (FastAPI/OpenRouter/NIM), 20-CV, Billing, ESP32/433MHz, Ollama/n8n/FFmpeg',
-        security: 'hardening: strict CSP (no unsafe-eval), Referrer-Policy, nosniff, Permissions-Policy, textContent DOM, form rate-limit',
-        perf: 'optimization: DPR capped <=1.75, IntersectionObserver & visibility pause on 3D loop, passive/throttled listeners, async/lazy imgs'
+        help: 'Commands: whoami, labs, stack, hardware, security, clear',
+        whoami: 'Tharaka Viraj Chathuranga — Security, Full-Stack AI & Hardware Engineer (Kegalle, Sri Lanka)',
+        labs: 'Kali Linux, VirtualBox, Cisco Packet Tracer, Hack The Box, TryHackMe',
+        stack: 'VIRAJ AI STUDIO 1.3 (Python FastAPI, OpenRouter, NVIDIA NIM), 20-Template CV, Shop Billing, Speed Test, Private Chat',
+        hardware: 'PC/Laptop/Printer/GPU Repair, ESP32 Smart Rover, Arduino 12V 433MHz RF Gate, Addressable RGB & Speaker Enclosures',
+        security: 'Strict CSP (no unsafe-eval), Referrer-Policy, nosniff, Permissions-Policy, textContent DOM, Formspree rate limiting'
       };
 
       let activeCategory = 'All';
-      let currentThemeKey = 'dual-rim';
+      let currentThemeKey = 'default';
       let meshModeIndex = 0;
       let pointerNormX = 0;
       let pointerNormY = 0;
@@ -1344,12 +1225,11 @@
       const mobileMenu = document.getElementById('mobile-menu');
       const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
 
-      const motionStudioToggle = document.getElementById('motion-studio-toggle');
-      const motionStudioDrawer = document.getElementById('motion-studio-drawer');
+      const appearanceToggle = document.getElementById('appearance-toggle');
+      const appearanceDrawer = document.getElementById('appearance-drawer');
       const themePresetBtns = document.querySelectorAll('.theme-preset-btn');
-      const motionPresetBtns = document.querySelectorAll('.motion-preset-btn');
-      const replayAnimationsBtn = document.getElementById('replay-animations-btn');
-      const cycle3dMeshBtn = document.getElementById('cycle-3d-mesh-btn');
+      const toggleCalmMotionBtn = document.getElementById('toggle-calm-motion');
+      const cycle3dMeshBtns = document.querySelectorAll('[data-cycle-3d]');
 
       const reconTypedLine = document.getElementById('recon-typed-line');
       const reconCmdBtns = document.querySelectorAll('.recon-cmd-btn');
@@ -1385,24 +1265,24 @@
           if (!canvas || typeof THREE === 'undefined') return;
 
           scene = new THREE.Scene();
-          camera = new THREE.PerspectiveCamera(50, Math.max(1, window.innerWidth) / Math.max(1, window.innerHeight), 0.1, 100);
-          camera.position.z = 5.4;
+          camera = new THREE.PerspectiveCamera(48, Math.max(1, window.innerWidth) / Math.max(1, window.innerHeight), 0.1, 100);
+          camera.position.z = 5.6;
 
           renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
           renderer.setSize(window.innerWidth, window.innerHeight);
           renderer.setPixelRatio(getCappedDpr());
 
-          const cfg = THEME_CONFIGS[currentThemeKey] || THEME_CONFIGS['dual-rim'];
+          const cfg = THEME_CONFIGS[currentThemeKey] || THEME_CONFIGS.default;
 
           const icoGeo = new THREE.IcosahedronGeometry(1.75, 1);
           const icoMat = new THREE.MeshBasicMaterial({
             color: cfg.meshPrimary,
             wireframe: true,
             transparent: true,
-            opacity: 0.16
+            opacity: 0.11
           });
           primaryMesh = new THREE.Mesh(icoGeo, icoMat);
-          primaryMesh.position.set(1.55, 0.2, -0.6);
+          primaryMesh.position.set(1.6, 0.15, -0.6);
           scene.add(primaryMesh);
 
           const cageGeo = new THREE.OctahedronGeometry(2.35, 1);
@@ -1410,16 +1290,16 @@
             color: cfg.meshSecondary,
             wireframe: true,
             transparent: true,
-            opacity: 0.1
+            opacity: 0.07
           });
           outerWireframe = new THREE.Mesh(cageGeo, cageMat);
-          outerWireframe.position.set(1.55, 0.2, -0.6);
+          outerWireframe.position.set(1.6, 0.15, -0.6);
           scene.add(outerWireframe);
 
-          const particleCount = 220;
+          const particleCount = 160;
           const positions = new Float32Array(particleCount * 3);
           for (let i = 0; i < particleCount; i++) {
-            const radius = 1.6 + Math.random() * 3.8;
+            const radius = 1.8 + Math.random() * 3.6;
             const theta = Math.random() * Math.PI * 2;
             const phi = Math.acos((Math.random() * 2) - 1);
             positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
@@ -1431,9 +1311,9 @@
           ptGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
           const ptMat = new THREE.PointsMaterial({
             color: cfg.meshPrimary,
-            size: 0.036,
+            size: 0.03,
             transparent: true,
-            opacity: 0.55
+            opacity: 0.42
           });
           secondaryPoints = new THREE.Points(ptGeo, ptMat);
           scene.add(secondaryPoints);
@@ -1456,7 +1336,7 @@
             syncThreeLoopState();
           });
         } catch (err) {
-          console.warn('3D WebGL mesh fallback active:', err);
+          console.warn('3D WebGL fallback active:', err);
         }
       }
 
@@ -1471,7 +1351,7 @@
       }
 
       function updateThreeMeshColors() {
-        const cfg = THEME_CONFIGS[currentThemeKey] || THEME_CONFIGS['dual-rim'];
+        const cfg = THEME_CONFIGS[currentThemeKey] || THEME_CONFIGS.default;
         if (primaryMesh && primaryMesh.material) primaryMesh.material.color.setHex(cfg.meshPrimary);
         if (outerWireframe && outerWireframe.material) outerWireframe.material.color.setHex(cfg.meshSecondary);
         if (secondaryPoints && secondaryPoints.material) secondaryPoints.material.color.setHex(cfg.meshPrimary);
@@ -1483,7 +1363,7 @@
 
         const oldGeo = primaryMesh.geometry;
         if (meshModeIndex === 0) primaryMesh.geometry = new THREE.IcosahedronGeometry(1.75, 1);
-        else if (meshModeIndex === 1) primaryMesh.geometry = new THREE.TorusKnotGeometry(1.15, 0.32, 72, 12);
+        else if (meshModeIndex === 1) primaryMesh.geometry = new THREE.TorusKnotGeometry(1.15, 0.3, 64, 12);
         else primaryMesh.geometry = new THREE.DodecahedronGeometry(1.85, 0);
 
         if (oldGeo && typeof oldGeo.dispose === 'function') oldGeo.dispose();
@@ -1493,26 +1373,26 @@
       function stepThreeFrame() {
         if (!renderer || !scene || !camera) return;
         const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const calmFactor = prefersReduced ? 0.1 : (document.body.classList.contains('motion-calm') ? 0.35 : 1);
+        const calmFactor = prefersReduced ? 0.08 : (document.body.classList.contains('motion-calm') ? 0.25 : 0.85);
 
-        const targetRotX = pointerNormY * 0.55 * calmFactor + scrollNorm * 1.4;
-        const targetRotY = pointerNormX * 0.65 * calmFactor + scrollNorm * 2.2;
+        const targetRotX = pointerNormY * 0.45 * calmFactor + scrollNorm * 1.2;
+        const targetRotY = pointerNormX * 0.55 * calmFactor + scrollNorm * 1.8;
 
         if (primaryMesh) {
-          primaryMesh.rotation.x += 0.0035 * calmFactor + (targetRotX - primaryMesh.rotation.x) * 0.04;
-          primaryMesh.rotation.y += 0.005 * calmFactor + (targetRotY - primaryMesh.rotation.y) * 0.04;
-          primaryMesh.position.x = 1.55 - scrollNorm * 2.6 + pointerNormX * 0.25 * calmFactor;
+          primaryMesh.rotation.x += 0.0025 * calmFactor + (targetRotX - primaryMesh.rotation.x) * 0.035;
+          primaryMesh.rotation.y += 0.0038 * calmFactor + (targetRotY - primaryMesh.rotation.y) * 0.035;
+          primaryMesh.position.x = 1.6 - scrollNorm * 2.5 + pointerNormX * 0.2 * calmFactor;
         }
 
         if (outerWireframe) {
-          outerWireframe.rotation.x -= 0.0022 * calmFactor - pointerNormY * 0.25 * calmFactor;
-          outerWireframe.rotation.y -= 0.003 * calmFactor - pointerNormX * 0.25 * calmFactor;
-          outerWireframe.position.x = primaryMesh ? primaryMesh.position.x : 1.55;
+          outerWireframe.rotation.x -= 0.0018 * calmFactor - pointerNormY * 0.2 * calmFactor;
+          outerWireframe.rotation.y -= 0.0024 * calmFactor - pointerNormX * 0.2 * calmFactor;
+          outerWireframe.position.x = primaryMesh ? primaryMesh.position.x : 1.6;
         }
 
         if (secondaryPoints) {
-          secondaryPoints.rotation.y += 0.0012 * calmFactor;
-          secondaryPoints.rotation.x = pointerNormY * 0.18 * calmFactor;
+          secondaryPoints.rotation.y += 0.0009 * calmFactor;
+          secondaryPoints.rotation.x = pointerNormY * 0.14 * calmFactor;
         }
 
         renderer.render(scene, camera);
@@ -1540,7 +1420,9 @@
         }
       }
 
-      if (cycle3dMeshBtn) cycle3dMeshBtn.addEventListener('click', cycleThreeMeshMode);
+      cycle3dMeshBtns.forEach((btn) => {
+        btn.addEventListener('click', cycleThreeMeshMode);
+      });
 
       function renderProjects() {
         try {
@@ -1552,9 +1434,9 @@
           filtered.forEach((project, idx) => {
             const article = document.createElement('article');
             article.dataset.projectId = project.id;
-            article.className = 'tilt-card glass-card group cursor-pointer rounded-3xl p-5 sm:p-6 flex flex-col justify-between scroll-reveal is-visible';
-            article.style.setProperty('--stagger-delay', `${idx * 60}ms`);
-            article.dataset.tiltMax = '8';
+            article.className = 'tilt-card surface-card group cursor-pointer rounded-3xl p-5 sm:p-6 flex flex-col justify-between scroll-reveal is-visible';
+            article.style.setProperty('--stagger-delay', `${idx * 55}ms`);
+            article.dataset.tiltMax = '6';
             article.tabIndex = 0;
             article.setAttribute('role', 'button');
             article.setAttribute('aria-label', `Inspect ${project.title}`);
@@ -1572,25 +1454,25 @@
             bannerTopRow.className = 'flex items-center justify-between';
 
             bannerTopRow.appendChild(
-              createBadgeElement(project.category, 'rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10px] font-semibold text-cyan-200 backdrop-blur-sm')
+              createBadgeElement(project.category, 'rounded-lg bg-black/50 px-2.5 py-1 font-mono text-[10px] font-medium text-slate-200 backdrop-blur-md')
             );
             bannerTopRow.appendChild(
-              createBadgeElement('↗', 'flex h-8 w-8 items-center justify-center rounded-full bg-black/45 font-mono text-xs text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5')
+              createBadgeElement('↗', 'flex h-7 w-7 items-center justify-center rounded-lg bg-black/40 font-mono text-xs text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5')
             );
 
             const metricP = document.createElement('p');
-            metricP.className = 'font-mono text-xs font-bold text-white drop-shadow';
+            metricP.className = 'font-mono text-xs font-semibold text-white';
             metricP.textContent = project.metric;
 
             banner.appendChild(bannerTopRow);
             banner.appendChild(metricP);
 
             const titleH3 = document.createElement('h3');
-            titleH3.className = 'mt-5 font-display text-lg font-bold text-white transition-colors group-hover:text-cyan-300';
+            titleH3.className = 'mt-5 font-display text-lg font-bold text-white transition-colors group-hover:text-sky-300';
             titleH3.textContent = project.title;
 
             const summaryP = document.createElement('p');
-            summaryP.className = 'mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm';
+            summaryP.className = 'mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm';
             summaryP.textContent = project.summary;
 
             topWrap.appendChild(banner);
@@ -1598,9 +1480,9 @@
             topWrap.appendChild(summaryP);
 
             const tagsWrap = document.createElement('div');
-            tagsWrap.className = 'mt-5 flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.06]';
+            tagsWrap.className = 'mt-5 flex flex-wrap gap-1.5 pt-3.5 border-t border-white/[0.06]';
             project.tags.forEach((tag) => {
-              tagsWrap.appendChild(createBadgeElement(tag, 'rounded-lg bg-white/[0.05] px-2.5 py-1 font-mono text-[10px] font-medium text-slate-300'));
+              tagsWrap.appendChild(createBadgeElement(tag, 'rounded-lg border border-white/[0.06] bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] font-medium text-slate-300'));
             });
 
             article.appendChild(topWrap);
@@ -1643,13 +1525,11 @@
             const isSelected = p === pill;
             p.classList.toggle('active', isSelected);
             if (isSelected) {
-              p.style.background = 'var(--accent-color)';
-              p.style.color = '#05070d';
-              p.classList.remove('border', 'border-white/10', 'bg-white/[0.04]', 'text-slate-300');
+              p.classList.add('bg-white', 'text-slate-950', 'font-semibold');
+              p.classList.remove('border', 'border-white/10', 'bg-white/[0.03]', 'text-slate-300', 'font-medium');
             } else {
-              p.style.background = '';
-              p.style.color = '';
-              p.classList.add('border', 'border-white/10', 'bg-white/[0.04]', 'text-slate-300');
+              p.classList.remove('bg-white', 'text-slate-950', 'font-semibold');
+              p.classList.add('border', 'border-white/10', 'bg-white/[0.03]', 'text-slate-300', 'font-medium');
             }
           });
 
@@ -1675,7 +1555,7 @@
               const li = document.createElement('li');
               li.className = 'flex items-start gap-2.5';
               const dot = document.createElement('span');
-              dot.className = 'mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400';
+              dot.className = 'mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400';
               const textSpan = document.createElement('span');
               textSpan.textContent = String(h);
               li.appendChild(dot);
@@ -1689,7 +1569,7 @@
           if (tagsContainer) {
             const tagsFrag = document.createDocumentFragment();
             project.tags.forEach((t) => {
-              tagsFrag.appendChild(createBadgeElement(t, 'rounded-lg border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-medium text-slate-200'));
+              tagsFrag.appendChild(createBadgeElement(t, 'rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-200'));
             });
             tagsContainer.replaceChildren(tagsFrag);
           }
@@ -1722,7 +1602,7 @@
           modal.classList.add('hidden');
           modal.classList.remove('flex');
           document.body.style.overflow = '';
-        }, 220);
+        }, 200);
       }
 
       if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
@@ -1747,7 +1627,7 @@
           if (card.dataset.tiltBound === 'true') return;
           card.dataset.tiltBound = 'true';
 
-          const baseTilt = parseFloat(card.getAttribute('data-tilt-max') || '8');
+          const baseTilt = parseFloat(card.getAttribute('data-tilt-max') || '6');
 
           const handleMove = (clientX, clientY) => {
             const intensity = parseFloat(getComputedStyle(document.body).getPropertyValue('--tilt-intensity') || '1');
@@ -1761,12 +1641,12 @@
             card.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
             card.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
             card.classList.remove('is-resetting');
-            card.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+            card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
           };
 
           const handleReset = () => {
             card.classList.add('is-resetting');
-            card.style.transform = 'perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
           };
 
           card.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
@@ -1784,18 +1664,18 @@
         if (!sanitizedCmd) return;
 
         if (sanitizedCmd === 'clear') {
-          setSafeText(reconTypedLine, 'terminal cleared. type "help" for safe diagnostic commands.');
+          setSafeText(reconTypedLine, 'Console cleared. Available: whoami, labs, stack, hardware, security.');
           return;
         }
 
         if (Object.prototype.hasOwnProperty.call(SAFE_RECON_COMMANDS, sanitizedCmd)) {
-          setSafeText(reconTypedLine, `${sanitizedCmd} -> ${SAFE_RECON_COMMANDS[sanitizedCmd]}`);
+          setSafeText(reconTypedLine, SAFE_RECON_COMMANDS[sanitizedCmd]);
           return;
         }
 
         setSafeText(
           reconTypedLine,
-          `command "${sanitizedCmd}" not permitted in safe mode. allowed: help, whoami, labs, stack, security, perf, clear.`
+          `Unknown command "${sanitizedCmd}". Try: whoami, labs, stack, hardware, security, clear.`
         );
       }
 
@@ -1854,7 +1734,7 @@
               }
             });
           },
-          { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
+          { threshold: 0.06, rootMargin: '0px 0px -10px 0px' }
         );
 
         elements.forEach((el) => {
@@ -1878,7 +1758,7 @@
       }
 
       function animateCounter(el, target) {
-        const duration = 850;
+        const duration = 800;
         const startTime = performance.now();
 
         function step(now) {
@@ -1952,31 +1832,27 @@
         }, 120);
       }, { passive: true });
 
-      if (motionStudioToggle && motionStudioDrawer) {
-        motionStudioToggle.addEventListener('click', () => {
-          const isHidden = motionStudioDrawer.classList.contains('hidden');
-          motionStudioDrawer.classList.toggle('hidden', !isHidden);
-          motionStudioToggle.setAttribute('aria-expanded', String(isHidden));
+      if (appearanceToggle && appearanceDrawer) {
+        appearanceToggle.addEventListener('click', () => {
+          const isHidden = appearanceDrawer.classList.contains('hidden');
+          appearanceDrawer.classList.toggle('hidden', !isHidden);
+          appearanceToggle.setAttribute('aria-expanded', String(isHidden));
         });
       }
 
       themePresetBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const rawKey = btn.getAttribute('data-theme') || 'dual-rim';
-          const key = ALLOWED_THEMES.has(rawKey) ? rawKey : 'dual-rim';
-          currentThemeKey = key;
+          const key = btn.getAttribute('data-theme') || 'default';
+          currentThemeKey = Object.prototype.hasOwnProperty.call(THEME_CONFIGS, key) ? key : 'default';
 
-          document.body.classList.remove('theme-matrix', 'theme-crimson');
-          if (key === 'matrix') document.body.classList.add('theme-matrix');
-          if (key === 'crimson') document.body.classList.add('theme-crimson');
-
-          const activePill = document.querySelector('.filter-pill.active');
-          if (activePill) activePill.style.background = 'var(--accent-color)';
+          document.body.classList.remove('theme-emerald', 'theme-crimson');
+          if (currentThemeKey === 'emerald') document.body.classList.add('theme-emerald');
+          if (currentThemeKey === 'crimson') document.body.classList.add('theme-crimson');
 
           themePresetBtns.forEach((b) => {
             const active = b === btn;
-            b.classList.toggle('bg-cyan-400/20', active);
-            b.classList.toggle('text-cyan-200', active);
+            b.classList.toggle('bg-white/15', active);
+            b.classList.toggle('text-white', active);
             b.classList.toggle('text-slate-400', !active);
           });
 
@@ -1985,44 +1861,10 @@
         });
       });
 
-      motionPresetBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const rawPreset = btn.getAttribute('data-motion') || 'fluid';
-          const preset = ALLOWED_MOTIONS.has(rawPreset) ? rawPreset : 'fluid';
-          document.body.classList.remove('motion-snappy', 'motion-fluid', 'motion-calm');
-          document.body.classList.add(`motion-${preset}`);
-
-          motionPresetBtns.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('bg-white/15', active);
-            b.classList.toggle('text-white', active);
-            b.classList.toggle('text-slate-400', !active);
-          });
-        });
-      });
-
-      if (replayAnimationsBtn) {
-        replayAnimationsBtn.addEventListener('click', () => {
-          document.body.classList.remove('hero-ready');
-          document.body.classList.add('hero-animating');
-          void document.body.offsetWidth;
-          requestAnimationFrame(() => {
-            document.body.classList.remove('hero-animating');
-            document.body.classList.add('hero-ready');
-          });
-
-          document.querySelectorAll('.scroll-reveal').forEach((el) => {
-            el.classList.remove('is-visible');
-            el.classList.add('scroll-reveal-pending');
-          });
-          document.querySelectorAll('.skill-bar').forEach((bar) => { bar.style.width = '0%'; });
-          document.querySelectorAll('.counter-val').forEach((counter) => {
-            counter.dataset.animated = '';
-            counter.textContent = '0';
-          });
-
-          setupScrollReveals();
-          cycleThreeMeshMode();
+      if (toggleCalmMotionBtn) {
+        toggleCalmMotionBtn.addEventListener('click', () => {
+          const isCalm = document.body.classList.toggle('motion-calm');
+          setSafeText(toggleCalmMotionBtn, isCalm ? 'Reduced Motion: On' : 'Reduced Motion: Off');
         });
       }
 
@@ -2058,7 +1900,7 @@
           }
 
           if (copied) {
-            setSafeText(copyBtnLabel, 'Copied!');
+            setSafeText(copyBtnLabel, 'Copied');
             if (copyFeedback) copyFeedback.classList.remove('hidden');
             setTimeout(() => {
               setSafeText(copyBtnLabel, 'Copy');
@@ -2163,7 +2005,7 @@
           const nowMs = Date.now();
           const limitErr = checkContactRateLimit(nowMs);
           if (limitErr) {
-            showFormStatus('error', `[RATE-LIMIT] ${limitErr}`);
+            showFormStatus('error', limitErr);
             return;
           }
 
@@ -2191,7 +2033,7 @@
           }
 
           if (missingFields.length > 0) {
-            showFormStatus('error', `[ERR] Please enter ${missingFields.join(', ')}.`);
+            showFormStatus('error', `Please enter ${missingFields.join(', ')}.`);
             if (!nameVal && nameInput) nameInput.focus();
             else if (!emailVal && emailInput) emailInput.focus();
             else if (!msgVal && messageInput) messageInput.focus();
@@ -2201,14 +2043,14 @@
           const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
           if (!emailPattern.test(emailVal)) {
             setFieldError(emailInput, emailError, 'Enter a valid email address (e.g. kasun@example.com).');
-            showFormStatus('error', '[ERR] Please enter a valid email address.');
+            showFormStatus('error', 'Please enter a valid email address.');
             if (emailInput) emailInput.focus();
             return;
           }
 
           contactTimestamps.push(nowMs);
           if (submitContactBtn) submitContactBtn.disabled = true;
-          setSafeText(submitBtnText, 'Dispatching...');
+          setSafeText(submitBtnText, 'Sending...');
           if (submitBtnSpinner) submitBtnSpinner.classList.remove('hidden');
           if (formStatusBanner) formStatusBanner.classList.add('hidden');
 
@@ -2237,22 +2079,22 @@
               setFieldError(messageInput, messageError, '');
               showFormStatus(
                 'success',
-                `[OK] Message delivered via Formspree (${topicVal}) from ${nameVal}.`
+                `Message delivered (${topicVal}) from ${nameVal}. Thank you for reaching out!`
               );
             } else {
               const errMsg = data && Array.isArray(data.errors) && data.errors.length > 0
                 ? data.errors.map((err) => err.message).filter(Boolean).join(', ')
-                : `Formspree rejected request (HTTP ${response.status}).`;
-              showFormStatus('error', `[ERR] ${errMsg}`);
+                : `Submission failed (HTTP ${response.status}).`;
+              showFormStatus('error', errMsg);
             }
           } catch (networkErr) {
             showFormStatus(
               'error',
-              '[ERR] Network error while sending to Formspree. Check connection or email tharaka.viraj7@gmail.com.'
+              'Network error while sending message. Please check your connection or email tharaka.viraj7@gmail.com.'
             );
           } finally {
             if (submitContactBtn) submitContactBtn.disabled = false;
-            setSafeText(submitBtnText, 'Dispatch Message');
+            setSafeText(submitBtnText, 'Send Message');
             if (submitBtnSpinner) submitBtnSpinner.classList.add('hidden');
           }
         });
