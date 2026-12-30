@@ -1,0 +1,98 @@
+import { createServer } from 'node:http';
+import { createReadStream } from 'node:fs';
+import { access, stat, readFile } from 'node:fs/promises';
+import { extname, resolve, sep } from 'node:path';
+import { chromium, firefox, webkit } from 'playwright';
+
+const outDir = resolve('out');
+const mimeTypes = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
+function assert(condition, message) { if (!condition) throw new Error(message); }
+
+await access(resolve(outDir, 'index.html'));
+const headerText = await readFile(resolve(outDir, '_headers'), 'utf8');
+for (const required of ['Content-Security-Policy:', 'X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', "script-src-attr 'none'"]) {
+  assert(headerText.includes(required), 'Missing security header directive: ' + required);
+}
+
+const server = createServer(async (request, response) => {
+  try {
+    const pathname = decodeURIComponent(new URL(request.url || '/', 'http://127.0.0.1').pathname);
+    const requested = resolve(outDir, '.' + pathname);
+    if (requested !== outDir && !requested.startsWith(outDir + sep)) { response.writeHead(403).end('Forbidden'); return; }
+    let filePath = requested;
+    try { const info = await stat(filePath); if (info.isDirectory()) filePath = resolve(filePath, 'index.html'); }
+    catch { filePath = resolve(outDir, '404.html'); }
+    response.setHeader('Content-Type', mimeTypes[extname(filePath)] || 'application/octet-stream');
+    createReadStream(filePath).on('error', () => response.writeHead(404).end()).pipe(response);
+  } catch { response.writeHead(400).end('Bad request'); }
+});
+await new Promise((resolveListen, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolveListen); });
+const address = server.address();
+const baseUrl = 'http://127.0.0.1:' + address.port;
+
+async function browserChecks(browserType) {
+  const browser = await browserType.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    const response = await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+    assert(response?.status() === 200, browserType.name() + ': homepage did not return HTTP 200');
+    assert((await page.title()).includes('Tharaka Viraj'), browserType.name() + ': page title is missing');
+    assert(await page.locator('#hero-title').isVisible(), browserType.name() + ': hero heading is not visible');
+    assert(await page.locator('#desktop-nav').isVisible(), browserType.name() + ': desktop navigation is not visible');
+    assert(await page.locator('#mobile-menu-button').isHidden(), browserType.name() + ': mobile menu button should be hidden on desktop');
+    assert(await page.locator('#projects').isVisible(), browserType.name() + ': projects section is missing');
+
+    for (const width of [360, 390, 430]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.waitForTimeout(100);
+      const dimensions = await page.evaluate(() => ({ viewport: window.innerWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth }));
+      assert(dimensions.document <= dimensions.viewport + 1 && dimensions.body <= dimensions.viewport + 1, browserType.name() + ' ' + width + 'px horizontal overflow: ' + JSON.stringify(dimensions));
+      assert(await page.locator('#mobile-menu-button').isVisible(), browserType.name() + ' mobile menu button is not visible');
+      assert(await page.locator('#desktop-nav').isHidden(), browserType.name() + ' desktop navigation should be hidden');
+      await page.locator('#mobile-menu-button').click();
+      assert(await page.locator('#mobile-menu').isVisible(), browserType.name() + ' mobile menu did not open');
+      await page.locator('#mobile-menu a[href="#projects"]').click();
+      await page.locator('#mobile-menu').waitFor({ state: 'detached' });
+      console.log(browserType.name() + ' responsive width ' + width + 'px: PASS');
+    }
+
+    await page.locator('#filter-ai-fullstack').click();
+    assert(await page.locator('[data-testid="project-card"]').count() === 3, browserType.name() + ': project category filter failed');
+    await page.locator('[data-project-open="chess-arena-pro"]').click();
+    assert(await page.locator('#project-dialog').isVisible(), browserType.name() + ': project details dialog did not open');
+    assert((await page.locator('#project-dialog-title').innerText()).includes('CHESS ARENA PRO'), browserType.name() + ': project detail title is wrong');
+    await page.locator('#project-dialog-close').click();
+    await page.locator('#project-dialog').waitFor({ state: 'detached' });
+    assert(errors.length === 0, browserType.name() + ' JavaScript errors: ' + errors.join(' | '));
+    console.log(browserType.name() + ' desktop, menu, projects and dialog: PASS');
+  } finally { await browser.close(); }
+}
+
+try {
+  await browserChecks(chromium);
+  await browserChecks(firefox);
+  await browserChecks(webkit);
+
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage();
+    await page.route('https://formspree.io/f/xyewayje', async (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) }));
+    await page.goto(baseUrl + '#contact', { waitUntil: 'domcontentloaded' });
+    await page.locator('#sender-name').fill('Portfolio Browser Test');
+    await page.locator('#sender-email').fill('browser-test@example.com');
+    await page.locator('#sender-message').fill('A local browser test for the contact form. No message is sent to the live endpoint.');
+    await page.locator('#submit-contact-btn').click();
+    await page.locator('#form-status-banner').filter({ hasText: 'Message delivered' }).waitFor({ state: 'visible', timeout: 10000 });
+    console.log('Contact form validation and success UI (mocked endpoint): PASS');
+  } finally { await browser.close(); }
+
+  console.log('PORTFOLIO STATIC BUILD & BROWSER TESTS: PASS');
+} catch (error) {
+  console.error('PORTFOLIO STATIC BUILD & BROWSER TESTS: FAIL');
+  console.error(error instanceof Error ? error.stack : String(error));
+  process.exitCode = 1;
+} finally {
+  await new Promise((resolveClose) => server.close(resolveClose));
+}
