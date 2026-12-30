@@ -21,12 +21,13 @@ for (const required of [
 ]) {
   assert(headerText.includes(required), 'Missing security header directive: ' + required);
 }
-const cspLine = headerText.split('\\n').find((line) => line.includes('Content-Security-Policy:')) ?? '';
+const cspLine = headerText.split(/\r?\n/).find((line) => line.includes('Content-Security-Policy:')) ?? '';
 for (const directive of ["default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'", "frame-src 'none'"]) {
   assert(cspLine.includes(directive), 'Missing CSP directive: ' + directive);
 }
 assert(!cspLine.includes("'unsafe-eval'"), 'CSP must not enable unsafe-eval.');
-assert(!/\\bscript-src\\s+[^;]*\\*/.test(cspLine), 'CSP script-src must not allow wildcard sources.');
+const scriptSourceDirective = cspLine.split(';').find((part) => part.trim().startsWith('script-src ')) ?? '';
+assert(!scriptSourceDirective.includes('*'), 'CSP script-src must not allow wildcard sources.');
 const staticHtml = await readFile(resolve(outDir, 'index.html'), 'utf8');
 assert(staticHtml.includes('name="_gotcha"'), 'Formspree honeypot field is missing from the static page.');
 assert(staticHtml.includes('https://formspree.io/f/xyewayje'), 'Contact form endpoint is missing from the static page.');
