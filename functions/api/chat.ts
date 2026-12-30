@@ -1,6 +1,21 @@
+interface ModelResult {
+  response?: string;
+  choices?: Array<{
+    message?: {
+      content?: string | Array<{ text?: string }>;
+      reasoning?: string;
+    };
+  }>;
+}
+
 interface Env {
   AI: {
-    run(model: string, input: { messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>; max_completion_tokens?: number; temperature?: number }): Promise<{ response?: string }>;
+    run(model: string, input: {
+      messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>;
+      max_completion_tokens?: number;
+      reasoning_effort?: 'low' | 'medium' | 'xhigh';
+      temperature?: number;
+    }): Promise<ModelResult>;
   };
 }
 
@@ -74,9 +89,21 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   if (!messages.length || messages[messages.length - 1].role !== 'user') return json({ error: 'Please enter a message.' }, 400);
 
   try {
-    const result = await env.AI.run(MODEL, { messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages], max_completion_tokens: 500, temperature: 0.45 });
-    const reply = typeof result?.response === 'string' ? result.response.trim() : '';
-    if (!reply) return json({ error: 'The assistant returned an empty response. Please try again.' }, 502);
+    const result = await env.AI.run(MODEL, {
+      messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
+      max_completion_tokens: 800,
+      reasoning_effort: 'low',
+      temperature: 0.45,
+    });
+    const directReply = typeof result?.response === 'string' ? result.response.trim() : '';
+    const choiceContent = result?.choices?.[0]?.message?.content;
+    const choiceReply = typeof choiceContent === 'string'
+      ? choiceContent.trim()
+      : Array.isArray(choiceContent)
+        ? choiceContent.map((part) => typeof part.text === 'string' ? part.text : '').join('').trim()
+        : '';
+    const reply = directReply || choiceReply;
+    if (!reply) return json({ error: 'The assistant could not generate a text reply. Please try again.' }, 502);
     return json({ reply });
   } catch {
     return json({ error: 'AI service is temporarily unavailable. Please try again shortly or contact Tharaka directly.' }, 503);
