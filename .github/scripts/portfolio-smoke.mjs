@@ -22,7 +22,7 @@ for (const required of [
   assert(headerText.includes(required), 'Missing security header directive: ' + required);
 }
 assert(!headerText.includes('Content-Security-Policy:'), 'Large CSP must not be emitted through the limited Pages _headers file.');
-for (const line of headerText.split(/\\r?\\n/)) {
+for (const line of headerText.split('\n')) {
   assert(line.length <= 2000, 'A Cloudflare Pages _headers line exceeds the 2,000-character limit.');
 }
 
@@ -50,8 +50,8 @@ async function collectInlineScriptHashes(directory) {
     }
     if (extname(entry.name).toLowerCase() !== '.html') continue;
     const html = await readFile(fullPath, 'utf8');
-    for (const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)) {
-      if (/\\bsrc\\s*=/i.test(match[1]) || !match[2]) continue;
+    for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      if (/\bsrc\s*=/i.test(match[1]) || !match[2]) continue;
       expectedInlineHashes.add("'sha256-" + createHash('sha256').update(match[2], 'utf8').digest('base64') + "'");
     }
   }
