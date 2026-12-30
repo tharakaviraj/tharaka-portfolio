@@ -381,6 +381,11 @@ export default function PortfolioExperience() {
           </section>
         </main>
 
+        <footer className="relative z-10 border-t border-white/[.07] px-4 py-8 sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><div><p className="font-display text-sm font-bold text-slate-200">THARAKA VIRAJ</p><p className="mt-1 text-[10px] text-slate-600">Cybersecurity · Full-Stack AI · Hardware · Kegalle, Sri Lanka</p></div><div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-500"><a href="mailto:tharaka.viraj7@gmail.com" className="transition hover:text-sky-200">Email</a><a href="#hero" className="transition hover:text-sky-200">Back to top ↑</a></div></div>
+          <p className="mx-auto mt-6 max-w-6xl text-center text-[10px] text-slate-700">© 2026 Tharaka Viraj Chathuranga. Built with care.</p>
+        </footer>
+
 
         <AnimatePresence>
           {activeProject && <motion.div id="project-dialog-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveProject(null); }} className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-md">
