@@ -120,7 +120,7 @@ export default function PortfolioExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [consoleOutput, setConsoleOutput] = useState('System ready. Select a command to inspect my work.');
   const [copied, setCopied] = useState(false);
-  const [formState, setFormState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [formState, setFormState] = useState<'idle' | 'sending' | 'success' | 'error' | 'rate-limited'>('idle');
   const closeModalRef = useRef<HTMLButtonElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const visibleProjects = useMemo(() => activeFilter === 'All' ? projects : projects.filter((project) => project.category === activeFilter), [activeFilter]);
@@ -162,9 +162,35 @@ export default function PortfolioExperience() {
   async function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!formRef.current || formState === 'sending') return;
+
+    const data = new FormData(formRef.current);
+    const honeypot = data.get('_gotcha');
+    if (typeof honeypot === 'string' && honeypot.trim().length > 0) {
+      // Keep the standard Formspree honeypot as a second line of defence.
+      // Formspree also filters this field server-side.
+      setFormState('success');
+      formRef.current.reset();
+      return;
+    }
+
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+    if (!name || !email || !message || name.length > 80 || email.length > 120 || message.length > 1500) {
+      setFormState('error');
+      return;
+    }
+
+    data.set('name', name);
+    data.set('email', email);
+    data.set('message', message);
     setFormState('sending');
     try {
-      const response = await fetch(formEndpoint, { method: 'POST', body: new FormData(formRef.current), headers: { Accept: 'application/json' } });
+      const response = await fetch(formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (response.status === 429) {
+        setFormState('rate-limited');
+        return;
+      }
       if (!response.ok) throw new Error('Contact service did not accept the message.');
       setFormState('success');
       formRef.current.reset();
@@ -337,7 +363,7 @@ export default function PortfolioExperience() {
                     </div>
                     <div><label htmlFor="project-topic" className="mb-2 block text-xs font-medium text-slate-300">What is this about?</label><select id="project-topic" name="topic" className="form-field"><option value="AI & Full-Stack">AI & Full-Stack</option><option value="Ethical Hacking & NetSec">Ethical Hacking & Networking</option><option value="Hardware & IoT">Hardware & IoT</option><option value="Local AI & Automation">Local AI & Automation</option></select></div>
                     <div><label htmlFor="sender-message" className="mb-2 block text-xs font-medium text-slate-300">Message</label><textarea id="sender-message" name="message" required rows={5} maxLength={1500} placeholder="Tell me a little about your project or question..." className="form-field resize-y" /></div>
-                    <div id="form-status-banner" role="status" aria-live="polite" className={'rounded-xl border px-4 py-3 text-xs leading-5 ' + (formState === 'success' ? 'border-emerald-300/20 bg-emerald-300/[.07] text-emerald-200' : formState === 'error' ? 'border-rose-300/20 bg-rose-300/[.07] text-rose-200' : formState === 'sending' ? 'border-sky-300/20 bg-sky-300/[.06] text-sky-200' : 'hidden')}>{formState === 'sending' ? 'Sending your message…' : formState === 'success' ? 'Message delivered. Thank you for reaching out!' : formState === 'error' ? 'The message could not be sent. Please try again or email me directly.' : ''}</div>
+                    <div id="form-status-banner" role="status" aria-live="polite" className={'rounded-xl border px-4 py-3 text-xs leading-5 ' + (formState === 'success' ? 'border-emerald-300/20 bg-emerald-300/[.07] text-emerald-200' : formState === 'error' ? 'border-rose-300/20 bg-rose-300/[.07] text-rose-200' : formState === 'rate-limited' ? 'border-amber-300/20 bg-amber-300/[.07] text-amber-200' : formState === 'sending' ? 'border-sky-300/20 bg-sky-300/[.06] text-sky-200' : 'hidden')}>{formState === 'sending' ? 'Sending your message…' : formState === 'success' ? 'Message delivered. Thank you for reaching out!' : formState === 'rate-limited' ? 'Too many messages were sent recently. Please wait a minute and try again.' : formState === 'error' ? 'The message could not be sent. Please check your details and try again, or email me directly.' : ''}</div>
                     <button id="submit-contact-btn" type="submit" disabled={formState === 'sending'} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-sky-300 px-5 text-sm font-bold text-[#06101c] transition hover:bg-sky-200 disabled:cursor-wait disabled:opacity-60 sm:w-auto">{formState === 'sending' ? 'Sending…' : 'Send message'} <ArrowUpRight /></button>
                     <p className="text-[10px] leading-5 text-slate-600">Your message is sent through Formspree. Please do not include passwords, API keys or other sensitive information.</p>
                   </form>
