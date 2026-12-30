@@ -108,6 +108,37 @@ async function browserChecks(browserType) {
     assert((await page.locator('#project-dialog-title').innerText()).includes('CHESS ARENA PRO'), browserType.name() + ': project detail title is wrong');
     await page.locator('#project-dialog-close').click();
     await page.locator('#project-dialog').waitFor({ state: 'detached' });
+
+    let chatbotLeadPayload = null;
+    await page.route('**/api/lead', async (route) => {
+      chatbotLeadPayload = route.request().postDataJSON();
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true, whatsappUrl: 'https://wa.me/94754913401?text=mock-contact-request' }),
+      });
+    });
+    const chatbot = page.locator('[data-testid="ai-chatbot"]');
+    await chatbot.getByRole('button', { name: 'Open VIRAJ AI chat' }).click();
+    await chatbot.getByRole('textbox', { name: 'Your message' }).fill('oyata puluwanda eyata emalle ekak haei whtsapp ekak hari danna mata websit ekak hdaganna one');
+    await chatbot.getByRole('button', { name: 'Send message' }).click();
+    const chatbotLeadForm = chatbot.locator('[data-testid="chatbot-contact-form"]');
+    await chatbotLeadForm.waitFor({ state: 'visible', timeout: 5000 });
+    await chatbotLeadForm.getByLabel('Your name').fill('Chatbot Browser Test');
+    await chatbotLeadForm.getByLabel('Email address').fill('chatbot-test@example.com');
+    await chatbotLeadForm.getByLabel('WhatsApp number (include country code)').fill('+94 77 123 4567');
+    await chatbotLeadForm.getByLabel('What do you need?').selectOption('Website development');
+    await chatbotLeadForm.getByLabel('Your message / project details').fill('I would like a photography portfolio website.');
+    await chatbotLeadForm.getByRole('checkbox').check();
+    await chatbotLeadForm.getByRole('button', { name: 'Send contact request' }).click();
+    await chatbotLeadForm.getByText('Your contact request was emailed to Tharaka successfully.').waitFor({ state: 'visible', timeout: 5000 });
+    assert(chatbotLeadPayload?.name === 'Chatbot Browser Test', browserType.name() + ': chatbot contact request did not include the customer name');
+    assert(chatbotLeadPayload?.email === 'chatbot-test@example.com', browserType.name() + ': chatbot contact request did not include the customer email');
+    assert(chatbotLeadPayload?.whatsapp === '+94 77 123 4567', browserType.name() + ': chatbot contact request did not include the customer WhatsApp number');
+    assert(chatbotLeadPayload?.consent === true, browserType.name() + ': chatbot contact request did not include consent');
+    assert(await chatbotLeadForm.getByRole('link', { name: 'Open WhatsApp and send the same details' }).isVisible(), browserType.name() + ': WhatsApp handoff link is missing');
+    console.log(browserType.name() + ' chatbot contact request and WhatsApp handoff (mocked endpoint): PASS');
+
     assert(errors.length === 0, browserType.name() + ' JavaScript errors: ' + errors.join(' | '));
     console.log(browserType.name() + ' desktop, menu, projects and dialog: PASS');
   } finally { await browser.close(); }
