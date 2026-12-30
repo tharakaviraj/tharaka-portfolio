@@ -81,6 +81,7 @@ async function testBrowser(browserType, captureScreenshot = false) {
   const browser = await browserType.launch({ headless: true });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+    await page.setViewportSize({ width: 1440, height: 960 });
     const pageErrors = [];
     const cspErrors = [];
 
@@ -114,8 +115,16 @@ async function testBrowser(browserType, captureScreenshot = false) {
     await page.locator("#hero-title").waitFor({ state: "visible", timeout: 20_000 });
     assert.match(await page.title(), /Tharaka Viraj/i);
     assert.equal(await page.locator(".project-card").count(), 7, "All seven project cards should be rendered");
+    const desktopMetrics = await page.evaluate(() => ({
+      innerWidth: window.innerWidth,
+      mobileMediaQuery: window.matchMedia("(max-width: 820px)").matches,
+      mobileMenuDisplay: getComputedStyle(document.querySelector("[data-testid='mobile-menu-toggle']")).display,
+      desktopNavDisplay: getComputedStyle(document.querySelector(".desktop-nav")).display
+    }));
+    console.log(browserType.name() + " desktop viewport: " + JSON.stringify(desktopMetrics));
+    assert.equal(desktopMetrics.mobileMediaQuery, false, browserType.name() + ": desktop viewport unexpectedly matches mobile breakpoint");
+    assert.equal(desktopMetrics.mobileMenuDisplay, "none", browserType.name() + ": mobile menu button should be hidden on desktop");
     assert.equal(await page.locator(".desktop-nav").isVisible(), true, "Desktop navigation should be visible");
-    assert.equal(await page.locator("[data-testid='mobile-menu-toggle']").isVisible(), false, "Mobile menu button should be hidden on desktop");
 
     const portrait = await page.request.get(baseUrl + "/portrait.png");
     assert.equal(portrait.status(), 200, "Profile portrait should be copied into the static export");
