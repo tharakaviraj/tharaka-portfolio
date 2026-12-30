@@ -279,7 +279,7 @@ export default function PortfolioClient() {
 
     const form = event.currentTarget;
     const data = new FormData(form);
-    const honeypot = String(data.get("website") || "").trim();
+    const honeypot = String(data.get("_gotcha") || "").trim();
 
     if (honeypot) {
       setFormStatus({ type: "success", message: "Thank you. Your message has been received." });
@@ -785,7 +785,7 @@ export default function PortfolioClient() {
               <form action={FORM_ENDPOINT} method="POST" onSubmit={handleContactSubmit} className="contact-form" data-testid="contact-form">
                 <div className="honeypot-field" aria-hidden="true">
                   <label htmlFor="contact-website">Leave this field empty</label>
-                  <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  <input id="contact-website" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
                 </div>
 
                 <div className="form-row">
