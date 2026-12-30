@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Hero3DScene from './hero-3d-scene';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -94,18 +95,18 @@ function SectionLabel({ number, children }: { number: string; children: string }
 }
 function ProjectCard({ project, onOpen, index }: { project: Project; onOpen: (project: Project) => void; index: number }) {
   return (
-    <motion.article data-testid="project-card" initial={false} whileHover={{ y: -5 }} transition={{ type: 'spring', stiffness: 280, damping: 24 }} className="group relative flex min-h-[330px] flex-col overflow-hidden rounded-[26px] border border-white/[.09] bg-[#0c1421]/85 p-5 shadow-[0_14px_50px_-34px_rgba(0,0,0,.9)] sm:p-6">
+    <motion.article data-testid="project-card" initial={false} whileHover={{ y: -7, rotateX: 1.4, rotateY: -1.2, scale: 1.01 }} transition={{ type: 'spring', stiffness: 260, damping: 22 }} style={{ transformStyle: 'preserve-3d', perspective: 1100 }} className="project-card-3d group relative flex min-h-[330px] flex-col overflow-hidden rounded-[26px] border border-white/[.09] bg-[#0c1421]/85 p-5 shadow-[0_14px_50px_-34px_rgba(0,0,0,.9)] sm:p-6">
       <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full blur-3xl transition-opacity duration-500 group-hover:opacity-100" style={{ background: project.accent, opacity: 0.75 }} />
       <div className="relative flex items-start justify-between gap-3">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[.045] font-mono text-2xl text-sky-200">{project.icon}</span>
+        <span className="project-card-icon flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[.045] font-mono text-2xl text-sky-200">{project.icon}</span>
         <span className="rounded-full border border-white/10 bg-white/[.035] px-3 py-1.5 text-[10px] font-medium text-slate-400">{project.category}</span>
       </div>
-      <div className="relative mt-7">
+      <div className="project-card-content relative mt-7">
         <p className="font-mono text-[10px] font-medium tracking-[.14em] text-sky-300/90">{project.metric}</p>
         <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-white">{project.title}</h3>
         <p className="mt-3 text-sm leading-7 text-slate-400">{project.summary}</p>
       </div>
-      <div className="relative mt-auto flex flex-wrap items-center justify-between gap-3 pt-7">
+      <div className="project-card-actions relative mt-auto flex flex-wrap items-center justify-between gap-3 pt-7">
         <button type="button" data-project-open={project.id} onClick={() => onOpen(project)} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 px-3.5 text-xs font-semibold text-slate-200 transition hover:border-sky-300/40 hover:bg-sky-300/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300">Details <ArrowRight /></button>
         {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1.5 rounded-xl px-2 text-xs font-semibold text-sky-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300">Live demo <ArrowUpRight /></a> : <span className="text-[10px] font-mono text-slate-600">BUILD / LAB {String(index + 1).padStart(2, '0')}</span>}
       </div>
@@ -208,17 +209,19 @@ export default function PortfolioExperience() {
               </div>
 
               <motion.div initial={{ opacity: 0, scale: .96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: .8, delay: .18 }} className="relative mx-auto w-full max-w-[430px]">
-                <div aria-hidden="true" className="absolute inset-8 rounded-[44px] bg-gradient-to-br from-sky-400/20 via-indigo-400/10 to-emerald-300/20 blur-3xl" />
-                <div className="relative rounded-[34px] border border-white/[.12] bg-gradient-to-br from-white/[.12] to-white/[.025] p-3 shadow-[0_34px_100px_-48px_rgba(0,0,0,.95)]">
-                  <div className="relative h-[390px] overflow-hidden rounded-[25px] border border-white/[.08] bg-[#121d2b] sm:h-[460px]">
-                    <div className="absolute inset-0 bg-gradient-to-b from-sky-300/10 via-transparent to-[#070b12]/70" />
-                    <Image src="/profile.png" alt="Portrait of Tharaka Viraj Chathuranga" fill priority sizes="(max-width: 1024px) 80vw, 420px" className="object-cover object-top" />
-                    <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#070b12] to-transparent" />
-                    <div className="absolute bottom-5 left-5 right-5"><p className="font-mono text-[10px] uppercase tracking-[.2em] text-sky-200">Independent builder</p><p className="mt-1 font-display text-xl font-bold text-white">Think. Build. Secure.</p></div>
+                <Hero3DScene>
+                  <div className="relative rounded-[34px] border border-white/[.14] bg-gradient-to-br from-white/[.13] via-white/[.055] to-white/[.025] p-3 shadow-[0_34px_100px_-48px_rgba(0,0,0,.95)]">
+                    <div className="relative h-[390px] overflow-hidden rounded-[25px] border border-white/[.09] bg-[#121d2b] sm:h-[460px]">
+                      <div className="absolute inset-0 bg-gradient-to-b from-sky-300/10 via-transparent to-[#070b12]/70" />
+                      <Image src="/profile.png" alt="Portrait of Tharaka Viraj Chathuranga" fill priority sizes="(max-width: 1024px) 80vw, 420px" className="object-cover object-top" />
+                      <div className="absolute inset-0 bg-gradient-to-br from-sky-300/[.08] via-transparent to-emerald-300/[.08]" />
+                      <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#070b12] to-transparent" />
+                      <div className="absolute bottom-5 left-5 right-5"><p className="font-mono text-[10px] uppercase tracking-[.2em] text-sky-200">Independent builder</p><p className="mt-1 font-display text-xl font-bold text-white">Think. Build. Secure.</p></div>
+                    </div>
                   </div>
-                </div>
-                <div className="absolute -left-5 top-12 hidden rounded-2xl border border-sky-300/20 bg-[#0a1421]/90 px-4 py-3 shadow-xl backdrop-blur-xl sm:block"><p className="font-mono text-[9px] uppercase tracking-[.16em] text-slate-500">Focus</p><p className="mt-1 text-xs font-semibold text-sky-200">Security + AI</p></div>
-                <div className="absolute -right-4 bottom-12 rounded-2xl border border-emerald-300/20 bg-[#0a1421]/95 px-4 py-3 shadow-xl backdrop-blur-xl"><p className="font-mono text-[9px] uppercase tracking-[.16em] text-slate-500">Based in</p><p className="mt-1 text-xs font-semibold text-emerald-200">Sri Lanka</p></div>
+                  <div className="absolute -left-3 top-12 hidden rounded-2xl border border-sky-300/25 bg-[#0a1421]/90 px-4 py-3 shadow-xl backdrop-blur-xl sm:block"><p className="font-mono text-[9px] uppercase tracking-[.16em] text-slate-500">Focus</p><p className="mt-1 text-xs font-semibold text-sky-200">Security + AI</p></div>
+                  <div className="absolute -right-2 bottom-12 rounded-2xl border border-emerald-300/25 bg-[#0a1421]/95 px-4 py-3 shadow-xl backdrop-blur-xl"><p className="font-mono text-[9px] uppercase tracking-[.16em] text-slate-500">Based in</p><p className="mt-1 text-xs font-semibold text-emerald-200">Sri Lanka</p></div>
+                </Hero3DScene>
               </motion.div>
             </div>
             <div className="mx-auto mt-16 grid max-w-6xl grid-cols-2 gap-3 border-t border-white/[.08] pt-7 sm:grid-cols-4 sm:gap-6">
