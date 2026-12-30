@@ -3,6 +3,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Generate Cloudflare Pages headers after the Next.js static export.
 const outputDir = fileURLToPath(new URL('../out/', import.meta.url));
 const inlineHashes = new Set();
 
