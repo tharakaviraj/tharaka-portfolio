@@ -1,0 +1,47 @@
+name: Production browser smoke test
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/production-smoke.yml'
+      - '.github/scripts/production-smoke.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  production-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PRODUCTION_URL: https://tharaka-portfolio.pages.dev/
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install pinned Playwright
+        run: npm install --no-save --no-package-lock playwright@1.66.1
+
+      - name: Install Chromium, Firefox, WebKit and system dependencies
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Test production desktop, mobile and contact form
+        run: |
+          mkdir -p artifacts
+          node .github/scripts/production-smoke.mjs
+
+      - name: Upload mobile screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-production-mobile-test
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
