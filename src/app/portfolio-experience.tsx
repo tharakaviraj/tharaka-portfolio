@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Ambient3DBackground from './ambient-3d-background';
 import Hero3DScene from './hero-3d-scene';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
@@ -195,6 +196,7 @@ export default function PortfolioExperience() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-hidden">
+        <Ambient3DBackground />
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
           <div className="absolute -left-44 -top-44 h-[34rem] w-[34rem] rounded-full bg-sky-500/[.09] blur-[115px]" />
           <div className="absolute -right-52 top-[34rem] h-[38rem] w-[38rem] rounded-full bg-emerald-500/[.055] blur-[125px]" />
@@ -227,7 +229,7 @@ export default function PortfolioExperience() {
           </AnimatePresence>
         </header>
 
-        <main>
+        <main className="relative z-10">
           <section id="hero" className="relative scroll-mt-24 px-4 pb-20 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8 lg:pt-24">
             <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
               <div className="relative z-10">
@@ -366,7 +368,7 @@ export default function PortfolioExperience() {
           </section>
         </main>
 
-        <footer className="border-t border-white/[.07] px-4 py-8 sm:px-6 lg:px-8">
+        <footer className="relative z-10 border-t border-white/[.07] px-4 py-8 sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><div><p className="font-display text-sm font-bold text-slate-200">THARAKA VIRAJ</p><p className="mt-1 text-[10px] text-slate-600">Cybersecurity · Full-Stack AI · Hardware · Kegalle, Sri Lanka</p></div><div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-500"><a href="https://github.com/tharakaviraj" target="_blank" rel="noopener noreferrer" className="transition hover:text-sky-200">GitHub <ArrowUpRight /></a><a href="mailto:tharaka.viraj7@gmail.com" className="transition hover:text-sky-200">Email</a><a href="#hero" className="transition hover:text-sky-200">Back to top ↑</a></div></div>
           <p className="mx-auto mt-6 max-w-6xl text-center text-[10px] text-slate-700">© 2026 Tharaka Viraj Chathuranga. Built with care.</p>
         </footer>
