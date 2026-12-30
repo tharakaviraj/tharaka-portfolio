@@ -224,7 +224,7 @@ export default function PortfolioExperience() {
               <span className="leading-tight"><span className="block font-display text-sm font-bold tracking-tight text-white">THARAKA VIRAJ</span><span className="mt-1 block text-[9px] font-semibold uppercase tracking-[.18em] text-slate-500">Engineering Portfolio</span></span>
             </a>
             <nav id="desktop-nav" aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
-              <a href="#about" className="nav-item">About</a><a href="#expertise" className="nav-item">Expertise</a><a href="#projects" className="nav-item">Projects</a><a href="#journey" className="nav-item">Journey</a>
+              <a href="#about" className="nav-item">About</a><a href="#expertise" className="nav-item">Expertise</a><a href="#projects" className="nav-item">Projects</a><a href="#journey" className="nav-item">Journey</a><a href="/explore" className="nav-item">Explore</a>
             </nav>
             <div className="flex items-center gap-3">
               <a href="#contact" className="hidden min-h-10 items-center gap-2 rounded-xl bg-sky-300 px-4 text-xs font-bold text-[#06101c] shadow-[0_10px_30px_-12px_rgba(56,189,248,.55)] transition hover:bg-sky-200 sm:inline-flex">Let's talk <ArrowUpRight /></a>
@@ -236,7 +236,7 @@ export default function PortfolioExperience() {
           <AnimatePresence>
             {menuOpen && <motion.nav id="mobile-menu" aria-label="Mobile navigation" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: .22 }} className="overflow-hidden border-t border-white/[.07] bg-[#0a111d] px-4 md:hidden">
               <div className="mx-auto flex max-w-6xl flex-col py-3">
-                {([['About', '#about'], ['Expertise', '#expertise'], ['Projects', '#projects'], ['Journey', '#journey'], ['Contact', '#contact']] as const).map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/[.05] hover:text-white">{label}</a>)}
+                {([['About', '#about'], ['Expertise', '#expertise'], ['Projects', '#projects'], ['Journey', '#journey'], ['Contact', '#contact'], ['Explore', '/explore']] as const).map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/[.05] hover:text-white">{label}</a>)}
               </div>
             </motion.nav>}
           </AnimatePresence>
@@ -388,6 +388,7 @@ export default function PortfolioExperience() {
               <p className="text-xs font-medium leading-relaxed tracking-wide text-slate-400 sm:text-sm">Cybersecurity · Full-Stack AI · Hardware · Kegalle, Sri Lanka</p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-slate-400">
+              <a href="/explore" className="transition-colors hover:text-sky-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300">Explore more</a>
               <a href="mailto:tharaka.viraj7@gmail.com" className="transition-colors hover:text-sky-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300">Email</a>
               <a href="#hero" className="transition-colors hover:text-sky-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300">Back to top ↑</a>
             </div>
