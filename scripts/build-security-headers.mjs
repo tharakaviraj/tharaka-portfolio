@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const outputDir = new URL('../out/', import.meta.url);
+const outputDir = fileURLToPath(new URL('../out/', import.meta.url));
 const inlineHashes = new Set();
 
 async function collectHtml(directory) {
@@ -40,5 +41,5 @@ const headerFile = [
   '', '/404.html', '  Cache-Control: no-cache', '', '/_next/static/*',
   '  Cache-Control: public, max-age=31536000, immutable', '',
 ].join('\n');
-await writeFile(new URL('_headers', outputDir), headerFile, 'utf8');
+await writeFile(join(outputDir, '_headers'), headerFile, 'utf8');
 console.log('Generated _headers with ' + inlineHashes.size + ' CSP inline-script hash(es).');
