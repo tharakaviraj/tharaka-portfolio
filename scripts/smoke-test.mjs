@@ -84,8 +84,18 @@ async function testBrowser(browserType, captureScreenshot = false) {
     await page.setViewportSize({ width: 1440, height: 960 });
     const pageErrors = [];
     const cspErrors = [];
+    const cssResponses = [];
+    const failedRequests = [];
 
     page.on("pageerror", (error) => pageErrors.push(error.message));
+    page.on("response", (response) => {
+      if (response.url().includes("/_next/static/css/")) {
+        cssResponses.push({ status: response.status(), url: response.url() });
+      }
+    });
+    page.on("requestfailed", (request) => {
+      failedRequests.push({ url: request.url(), error: request.failure()?.errorText || "unknown" });
+    });
     page.on("console", (message) => {
       if (message.type() === "error" && /content security policy|refused to execute inline script/i.test(message.text())) {
         cspErrors.push(message.text());
@@ -113,6 +123,16 @@ async function testBrowser(browserType, captureScreenshot = false) {
     const response = await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 45_000 });
     assert.equal(response?.status(), 200, browserType.name() + ": home page did not return HTTP 200");
     await page.locator("#hero-title").waitFor({ state: "visible", timeout: 20_000 });
+    const styleDiagnostics = await page.evaluate(() => ({
+      stylesheets: Array.from(document.styleSheets).map((sheet) => {
+        let ruleCount = -1;
+        try { ruleCount = sheet.cssRules.length; } catch { ruleCount = -2; }
+        return { href: sheet.href, disabled: sheet.disabled, ruleCount };
+      }),
+      headerDisplay: getComputedStyle(document.querySelector(".site-header")).display,
+      headerPosition: getComputedStyle(document.querySelector(".site-header")).position
+    }));
+    console.log(browserType.name() + " stylesheet diagnostics: " + JSON.stringify({ styleDiagnostics, cssResponses, failedRequests }));
     assert.match(await page.title(), /Tharaka Viraj/i);
     assert.equal(await page.locator(".project-card").count(), 7, "All seven project cards should be rendered");
     const desktopMetrics = await page.evaluate(() => ({
