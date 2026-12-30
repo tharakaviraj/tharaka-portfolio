@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { access, stat, readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { chromium, firefox, webkit } from 'playwright';
 
 const outDir = resolve('out');
@@ -29,6 +30,17 @@ assert(!cspLine.includes("'unsafe-eval'"), 'CSP must not enable unsafe-eval.');
 const scriptSourceDirective = cspLine.split(';').find((part) => part.trim().startsWith('script-src ')) ?? '';
 assert(!scriptSourceDirective.includes('*'), 'CSP script-src must not allow wildcard sources.');
 const staticHtml = await readFile(resolve(outDir, 'index.html'), 'utf8');
+
+const ignoredFiles = ['.env', '.env.local', '.env.production', '.dev.vars', '.dev.vars.local'];
+const ignoredOutput = execFileSync('git', ['check-ignore', '--no-index', ...ignoredFiles], { encoding: 'utf8' }).trim().split(/\r?\n/);
+for (const file of ignoredFiles) {
+  assert(ignoredOutput.includes(file), 'Secret-bearing local file is not ignored by git: ' + file);
+}
+for (const example of ['.env.example', '.dev.vars.example']) {
+  const result = spawnSync('git', ['check-ignore', '--no-index', example], { encoding: 'utf8' });
+  assert(result.status !== 0, 'Safe example template must remain committable: ' + example);
+}
+
 assert(staticHtml.includes('name="_gotcha"'), 'Formspree honeypot field is missing from the static page.');
 assert(staticHtml.includes('https://formspree.io/f/xyewayje'), 'Contact form endpoint is missing from the static page.');
 
