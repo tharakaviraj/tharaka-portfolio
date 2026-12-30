@@ -50,6 +50,11 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   if (!parsed.ok) return parsed.response;
   const body = parsed.value;
 
+  // Count every parseable contact submission, including invalid forms, so a
+  // client cannot bypass the contact limit by repeatedly omitting consent.
+  const limited = await enforceRateLimit(request, env, 'lead', 3, 60_000);
+  if (limited) return limited;
+
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return json({ error: 'Invalid contact request.' }, 400);
   }
@@ -71,9 +76,6 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   if (!allowedTopics.has(topic)) return json({ error: 'Choose a valid project topic.' }, 400);
   if (message.length < 4 || message.length > 1500) return json({ error: 'Your message must be between 4 and 1,500 characters.' }, 400);
 
-  const limited = await enforceRateLimit(request, env, 'lead', 3, 60_000);
-  if (limited) return limited;
-
   try {
     const formData = new FormData();
     formData.set('name', name);
@@ -91,6 +93,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
       method: 'POST',
       headers: { Accept: 'application/json' },
       body: formData,
+      signal: AbortSignal.timeout(10_000),
     });
 
     if (!emailResponse.ok) {
