@@ -1,12 +1,12 @@
-name: Production browser smoke test
+name: Production Next.js portfolio browser smoke test
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/production-smoke.yml'
-      - '.github/scripts/production-smoke.mjs'
+  workflow_dispatch:
+    inputs:
+      production_url:
+        description: Cloudflare Pages production URL
+        required: false
+        default: https://tharaka-portfolio.pages.dev/
 
 permissions:
   contents: read
@@ -16,32 +16,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      PRODUCTION_URL: https://tharaka-portfolio.pages.dev/
+      PRODUCTION_URL: \${{ inputs.production_url || 'https://tharaka-portfolio.pages.dev/' }}
     steps:
-      - name: Check out source
+      - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Install pinned Playwright
+      - name: Install Playwright
         run: npm install --no-save --no-package-lock playwright@1.66.1
 
-      - name: Install Chromium, Firefox, WebKit and system dependencies
+      - name: Install Chromium, Firefox and WebKit
         run: npx playwright install --with-deps chromium firefox webkit
 
-      - name: Test production desktop, mobile and contact form
+      - name: Test the live Cloudflare Pages site
         run: |
           mkdir -p artifacts
           node .github/scripts/production-smoke.mjs
 
-      - name: Upload mobile screenshot
+      - name: Upload production mobile screenshot
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: portfolio-production-mobile-test
+          name: portfolio-production-mobile-preview
           path: artifacts/
           if-no-files-found: ignore
           retention-days: 7
