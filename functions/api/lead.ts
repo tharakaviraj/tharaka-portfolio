@@ -1,3 +1,5 @@
+import { enforceRateLimit, readJsonBody, type SecurityEnv } from '../_shared/security';
+
 interface LeadBody {
   name?: unknown;
   email?: unknown;
@@ -7,11 +9,10 @@ interface LeadBody {
   consent?: unknown;
 }
 
+interface Env extends SecurityEnv {}
+
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xyewayje';
 const THARAKA_WHATSAPP = '94754913401';
-const WINDOW_MS = 60_000;
-const MAX_REQUESTS_PER_WINDOW = 3;
-const requestCounts = new Map<string, { count: number; resetAt: number }>();
 const allowedTopics = new Set([
   'Website development',
   'AI & Full-Stack',
@@ -42,40 +43,12 @@ function isAllowedOrigin(request: Request): boolean {
   }
 }
 
-function checkRateLimit(key: string): boolean {
-  const now = Date.now();
-  const current = requestCounts.get(key);
-  if (!current || current.resetAt <= now) {
-    requestCounts.set(key, { count: 1, resetAt: now + WINDOW_MS });
-    if (requestCounts.size > 500) {
-      for (const [id, entry] of requestCounts) {
-        if (entry.resetAt <= now) requestCounts.delete(id);
-      }
-    }
-    return true;
-  }
-  if (current.count >= MAX_REQUESTS_PER_WINDOW) return false;
-  current.count += 1;
-  return true;
-}
-
-export const onRequestPost = async ({ request }: { request: Request }) => {
+export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
   if (!isAllowedOrigin(request)) return json({ error: 'Request origin not allowed.' }, 403);
 
-  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  if (!checkRateLimit(ip)) {
-    return json({ error: 'Too many contact requests. Please wait a minute and try again.' }, 429);
-  }
-
-  const contentLength = Number(request.headers.get('Content-Length') || 0);
-  if (contentLength > 8_000) return json({ error: 'Contact request is too large.' }, 413);
-
-  let body: LeadBody;
-  try {
-    body = await request.json() as LeadBody;
-  } catch {
-    return json({ error: 'Invalid contact request.' }, 400);
-  }
+  const parsed = await readJsonBody<LeadBody>(request, 8_000);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.value;
 
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return json({ error: 'Invalid contact request.' }, 400);
@@ -97,6 +70,9 @@ export const onRequestPost = async ({ request }: { request: Request }) => {
   }
   if (!allowedTopics.has(topic)) return json({ error: 'Choose a valid project topic.' }, 400);
   if (message.length < 4 || message.length > 1500) return json({ error: 'Your message must be between 4 and 1,500 characters.' }, 400);
+
+  const limited = await enforceRateLimit(request, env, 'lead', 3, 60_000);
+  if (limited) return limited;
 
   try {
     const formData = new FormData();
