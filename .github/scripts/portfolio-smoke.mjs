@@ -38,8 +38,18 @@ const server = createServer(async (request, response) => {
     const requested = resolve(outDir, '.' + pathname);
     if (requested !== outDir && !requested.startsWith(outDir + sep)) { response.writeHead(403).end('Forbidden'); return; }
     let filePath = requested;
-    try { const info = await stat(filePath); if (info.isDirectory()) filePath = resolve(filePath, 'index.html'); }
-    catch {
+    try {
+      const info = await stat(filePath);
+      if (info.isDirectory()) {
+        const indexFile = resolve(filePath, 'index.html');
+        try { await access(indexFile); filePath = indexFile; }
+        catch {
+          const htmlRoute = filePath + '.html';
+          try { await access(htmlRoute); filePath = htmlRoute; }
+          catch { filePath = resolve(outDir, '404.html'); }
+        }
+      }
+    } catch {
       const htmlRoute = filePath + '.html';
       try { await access(htmlRoute); filePath = htmlRoute; }
       catch { filePath = resolve(outDir, '404.html'); }
