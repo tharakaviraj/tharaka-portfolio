@@ -8,6 +8,8 @@ on:
     paths:
       - 'src/**'
       - 'functions/**'
+      - 'rate-limiter/**'
+      - '.gitignore'
       - 'public/**'
       - 'package.json'
       - 'package-lock.json'
@@ -17,6 +19,7 @@ on:
       - 'next-env.d.ts'
       - 'scripts/**'
       - '.github/scripts/portfolio-smoke.mjs'
+      - '.github/scripts/pages-functions-integration.mjs'
       - '.github/workflows/**'
       - '.github/dependabot.yml'
   pull_request:
@@ -72,6 +75,8 @@ jobs:
         run: npm run build
       - name: Test desktop, mobile, security headers and contact form
         run: npm run test:browser
+      - name: Test Cloudflare Pages Functions and Durable Object runtime
+        run: node .github/scripts/pages-functions-integration.mjs
       - name: Upload tested static export
         if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
