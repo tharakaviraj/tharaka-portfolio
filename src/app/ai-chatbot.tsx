@@ -56,7 +56,7 @@ export default function AiChatbot() {
   return (
     <div className="fixed bottom-5 right-5 z-[90] font-sans sm:bottom-6 sm:right-6" data-testid="ai-chatbot">
       {open && (
-        <section aria-label="VIRAJ AI Assistant chat" className="mb-3 flex h-[min( min(680px,calc(100dvh-110px)),560px)] w-[min( calc(100vw-28px),390px)] flex-col overflow-hidden rounded-3xl border border-sky-300/20 bg-[#08111e] shadow-[0_24px_90px_-24px_rgba(0,0,0,.9)]">
+        <section aria-label="VIRAJ AI Assistant chat" className="mb-3 flex h-[min(560px,calc(100dvh-110px))] w-[min(390px,calc(100vw-28px))] flex-col overflow-hidden rounded-3xl border border-sky-300/20 bg-[#08111e] shadow-[0_24px_90px_-24px_rgba(0,0,0,.9)]">
           <header className="flex items-center gap-3 border-b border-white/10 bg-[#0d1b2b] px-4 py-4">
             <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-sky-300/25 bg-sky-300/10 text-xl text-sky-200">✳</div>
             <div className="min-w-0 flex-1">
