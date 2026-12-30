@@ -43,6 +43,20 @@ async function browserChecks(browserType) {
     assert(await page.locator('#desktop-nav').isVisible(), browserType.name() + ': desktop navigation is not visible');
     assert(await page.locator('#mobile-menu-button').isHidden(), browserType.name() + ': mobile menu button should be hidden on desktop');
     assert(await page.locator('#projects').isVisible(), browserType.name() + ': projects section is missing');
+    const heroScene = page.locator('[data-hero-3d]');
+    assert(await heroScene.count() === 1, browserType.name() + ': 3D hero scene is missing');
+    assert(await heroScene.locator('.hero-3d-orbit').count() === 3, browserType.name() + ': 3D orbital rings are missing');
+    assert(await heroScene.locator('.hero-3d-cube-face').count() === 6, browserType.name() + ': 3D cube faces are incomplete');
+    const heroBounds = await heroScene.boundingBox();
+    assert(Boolean(heroBounds && heroBounds.width > 250 && heroBounds.height > 400), browserType.name() + ': 3D hero scene dimensions are invalid');
+    await heroScene.hover({ position: { x: Math.round(heroBounds.width * .82), y: Math.round(heroBounds.height * .25) } });
+    const pointerTilt = await heroScene.evaluate((element) => getComputedStyle(element).getPropertyValue('--pointer-x').trim());
+    assert(pointerTilt !== '0' && pointerTilt !== '', browserType.name() + ': 3D pointer parallax did not respond');
+    await page.mouse.move(0, 0);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const reducedMotionName = await heroScene.locator('.hero-3d-orbit--one').evaluate((element) => getComputedStyle(element).animationName);
+    assert(reducedMotionName === 'none', browserType.name() + ': reduced-motion preference was not respected');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
 
     for (const width of [360, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });
