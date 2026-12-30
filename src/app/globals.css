@@ -403,6 +403,7 @@ button:disabled { cursor: not-allowed; }
   transition: opacity .35s ease;
 }
 .project-card-3d:hover::after { opacity: 1; }
+.project-card-3d > .relative { z-index: 1; }
 
 @media (max-width: 900px) {
   .ambient-3d-panel { opacity: .58; }
@@ -427,4 +428,5 @@ button:disabled { cursor: not-allowed; }
   .ambient-3d-orb,
   .ambient-3d-panel { transform: none !important; }
   .ambient-3d-cursor-light { opacity: .28; }
+  .hero-3d-world { transform: none !important; transition: none !important; }
 }
