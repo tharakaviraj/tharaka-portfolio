@@ -92,9 +92,19 @@ async function testBrowser(browserType, captureScreenshot = false) {
     });
 
     await page.route(formEndpoint, async (route) => {
+      const corsHeaders = {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Accept",
+        "Access-Control-Max-Age": "86400"
+      };
+      if (route.request().method() === "OPTIONS") {
+        await route.fulfill({ status: 204, headers: corsHeaders });
+        return;
+      }
       await route.fulfill({
         status: 200,
-        contentType: "application/json",
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
         body: JSON.stringify({ ok: true })
       });
     });
@@ -111,10 +121,13 @@ async function testBrowser(browserType, captureScreenshot = false) {
     assert.equal(portrait.status(), 200, "Profile portrait should be copied into the static export");
 
     await page.getByTestId("filter-ai").click();
+    await page.waitForFunction(() => document.querySelectorAll(".project-card").length === 3);
     assert.equal(await page.locator(".project-card").count(), 3, "AI filter should show three projects");
     await page.getByTestId("filter-hardware").click();
+    await page.waitForFunction(() => document.querySelectorAll(".project-card").length === 2);
     assert.equal(await page.locator(".project-card").count(), 2, "Hardware filter should show two projects");
     await page.getByTestId("filter-all").click();
+    await page.waitForFunction(() => document.querySelectorAll(".project-card").length === 7);
     assert.equal(await page.locator(".project-card").count(), 7, "All filter should restore all seven projects");
 
     await page.getByTestId("open-project-chess-arena-pro").click();
