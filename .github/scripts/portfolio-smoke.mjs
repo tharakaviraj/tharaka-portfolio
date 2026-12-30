@@ -36,8 +36,14 @@ async function browserChecks(browserType) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    const response = await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+    const response = await page.goto(baseUrl + '?utm_source=chatgpt.com&utm_medium=referral&keep=1#about', { waitUntil: 'domcontentloaded' });
     assert(response?.status() === 200, browserType.name() + ': homepage did not return HTTP 200');
+    await page.waitForFunction(() => {
+      const current = new URL(window.location.href);
+      return ![...current.searchParams.keys()].some((key) => key.toLowerCase().startsWith('utm_'));
+    });
+    const cleanedUrl = new URL(page.url());
+    assert(cleanedUrl.searchParams.get('keep') === '1' && cleanedUrl.hash === '#about', browserType.name() + ': URL cleanup should preserve unrelated parameters and section anchors');
     assert((await page.title()).includes('Tharaka Viraj'), browserType.name() + ': page title is missing');
     assert(await page.locator('#hero-title').isVisible(), browserType.name() + ': hero heading is not visible');
     assert(await page.locator('#desktop-nav').isVisible(), browserType.name() + ': desktop navigation is not visible');
