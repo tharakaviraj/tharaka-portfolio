@@ -163,15 +163,8 @@ export default function PortfolioExperience() {
     event.preventDefault();
     if (!formRef.current || formState === 'sending') return;
 
+    // Formspree checks the hidden _gotcha honeypot on its servers.
     const data = new FormData(formRef.current);
-    const honeypot = data.get('_gotcha');
-    if (typeof honeypot === 'string' && honeypot.trim().length > 0) {
-      // Keep the standard Formspree honeypot as a second line of defence.
-      // Formspree also filters this field server-side.
-      setFormState('success');
-      formRef.current.reset();
-      return;
-    }
 
     const name = String(data.get('name') ?? '').trim();
     const email = String(data.get('email') ?? '').trim();
