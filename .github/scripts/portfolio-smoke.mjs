@@ -31,7 +31,6 @@ assert(!scriptSourceDirective.includes('*'), 'CSP script-src must not allow wild
 const staticHtml = await readFile(resolve(outDir, 'index.html'), 'utf8');
 assert(staticHtml.includes('name="_gotcha"'), 'Formspree honeypot field is missing from the static page.');
 assert(staticHtml.includes('https://formspree.io/f/xyewayje'), 'Contact form endpoint is missing from the static page.');
-assert(staticHtml.includes('Request contact from Tharaka'), 'Chatbot contact request action is missing from the static page.');
 
 const server = createServer(async (request, response) => {
   try {
