@@ -365,3 +365,26 @@ button:disabled { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   .project-card-3d { transition: none; }
 }
+
+
+/* Resume-only print layout: browser users can save a clean A4 PDF. */
+@page { size: A4; margin: 12mm; }
+@media print {
+  html, body { background: #fff !important; color: #111827 !important; }
+  .site-page { overflow: visible !important; background: #fff !important; }
+  body * { visibility: hidden !important; }
+  #resume-print-area, #resume-print-area * { visibility: visible !important; }
+  #resume-print-area {
+    position: absolute !important; top: 0 !important; left: 0 !important;
+    width: 100% !important; max-width: none !important; margin: 0 !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    background: #fff !important; color: #111827 !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  #resume-print-area .resume-header {
+    background: #0b1421 !important; color: #fff !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  #resume-print-area .resume-footer { color: #64748b !important; }
+  #resume-print-area a { color: #047857 !important; text-decoration: underline !important; }
+}
