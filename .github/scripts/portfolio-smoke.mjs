@@ -100,7 +100,9 @@ const server = createServer(async (request, response) => {
     }
     const contentType = mimeTypes[extname(filePath)] || 'application/octet-stream';
     response.setHeader('Content-Type', contentType);
-    if (contentType.toLowerCase().includes('text/html')) response.setHeader('Content-Security-Policy', cspPolicy);
+    // This fixture is plain HTTP. The production CSP includes upgrade-insecure-requests,
+    // which would upgrade local test scripts to HTTPS and create a false WebKit failure.
+    // The Pages runtime integration test verifies the real CSP response header separately.
     createReadStream(filePath).on('error', () => response.writeHead(404).end()).pipe(response);
   } catch { response.writeHead(400).end('Bad request'); }
 });
