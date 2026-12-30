@@ -113,6 +113,7 @@ try {
     'pages', 'dev', 'out',
     '--ip', '127.0.0.1',
     '--port', '8788',
+    '--compatibility-date', '2026-11-27',
     '--do', 'RATE_LIMITER=IpRateLimiter@viraj-portfolio-rate-limiter',
     '--binding', 'RATE_LIMITER_HASH_SECRET=local-ci-only-secret-not-used-in-production-0123456789abcdef',
   ]);
@@ -120,7 +121,22 @@ try {
 
   const home = await timedFetch(pagesUrl + '/');
   await responseText(home);
-  assert(home.headers.get('content-security-policy'), 'Live Pages runtime did not apply Content-Security-Policy.');
+  const csp = home.headers.get('content-security-policy') ?? '';
+  for (const directive of [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "frame-src 'none'",
+    "script-src-attr 'none'",
+    "upgrade-insecure-requests",
+  ]) {
+    assert(csp.includes(directive), 'Live Pages runtime CSP is missing: ' + directive);
+  }
+  assert(!csp.includes("'unsafe-eval'"), 'Live Pages runtime CSP must not enable unsafe-eval.');
+  const runtimeScriptSrc = csp.split(';').find((part) => part.trim().startsWith('script-src ')) ?? '';
+  assert(runtimeScriptSrc.includes("'sha256-"), 'Live Pages runtime CSP is missing exact inline-script hashes.');
+  assert(!runtimeScriptSrc.includes('*'), 'Live Pages runtime CSP must not use wildcard script sources.');
   assert(home.headers.get('strict-transport-security')?.includes('max-age=31536000'), 'Live Pages runtime did not apply HSTS.');
   assert(home.headers.get('x-content-type-options') === 'nosniff', 'Live Pages runtime did not apply nosniff.');
 
