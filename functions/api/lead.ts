@@ -77,6 +77,9 @@ export const onRequestPost = async ({ request }: { request: Request }) => {
     return json({ error: 'Invalid contact request.' }, 400);
   }
 
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return json({ error: 'Invalid contact request.' }, 400);
+  }
   if (JSON.stringify(body).length > 8_000) return json({ error: 'Contact request is too large.' }, 413);
 
   const name = typeof body.name === 'string' ? body.name.trim() : '';
