@@ -1,6 +1,6 @@
 interface Env {
   AI: {
-    run(model: string, input: { messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>; max_tokens?: number; temperature?: number }): Promise<{ response?: string }>;
+    run(model: string, input: { messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>; max_completion_tokens?: number; temperature?: number }): Promise<{ response?: string }>;
   };
 }
 
@@ -51,7 +51,7 @@ function checkRateLimit(key: string): boolean {
   return true;
 }
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
   if (!isAllowedOrigin(request)) return json({ error: 'Request origin not allowed.' }, 403);
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   if (!checkRateLimit(ip)) return json({ error: 'Too many messages. Please wait a minute and try again.' }, 429);
@@ -74,7 +74,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!messages.length || messages[messages.length - 1].role !== 'user') return json({ error: 'Please enter a message.' }, 400);
 
   try {
-    const result = await env.AI.run(MODEL, { messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages], max_tokens: 500, temperature: 0.45 });
+    const result = await env.AI.run(MODEL, { messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages], max_completion_tokens: 500, temperature: 0.45 });
     const reply = typeof result?.response === 'string' ? result.response.trim() : '';
     if (!reply) return json({ error: 'The assistant returned an empty response. Please try again.' }, 502);
     return json({ reply });
