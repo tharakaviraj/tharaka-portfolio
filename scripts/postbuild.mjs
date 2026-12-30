@@ -27,7 +27,7 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'none'",
-  "form-action 'self' https://formspree.io mailto:tharaka.viraj7@gmail.com",
+  "form-action 'self' https://formspree.io mailto:",
   "script-src " + scriptSources,
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
