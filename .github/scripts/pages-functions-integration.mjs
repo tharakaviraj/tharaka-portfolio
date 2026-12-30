@@ -151,43 +151,17 @@ try {
   await responseText(invalidChat);
   assert(invalidChat.status === 400, 'Chat API must reject malformed JSON.');
 
+  // Use one concurrency burst as both the atomicity test and the limit test.
+  // Local Wrangler may normalize CF-Connecting-IP to the loopback address, so
+  // do not depend on caller-supplied test IPs being distinct.
   const clientIp = '192.0.2.44';
-  for (let index = 1; index <= 8; index += 1) {
-    const response = await timedFetch(pagesUrl + '/api/chat', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Origin: pagesUrl,
-        'CF-Connecting-IP': clientIp,
-      },
-      body: JSON.stringify({ messages: [{ role: 'user', content: 'Return a short greeting.' }] }),
-    });
-    await responseText(response);
-    assert(response.status === 200 || response.status === 503,
-      'Chat request ' + index + ' should pass rate limiting and reach the AI layer (200/503); received ' + response.status + '.');
-  }
-
-  const limitedChat = await timedFetch(pagesUrl + '/api/chat', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Origin: pagesUrl,
-      'CF-Connecting-IP': clientIp,
-    },
-    body: JSON.stringify({ messages: [{ role: 'user', content: 'One more request.' }] }),
-  });
-  await responseText(limitedChat);
-  assert(limitedChat.status === 429, 'The ninth chat request in one window must be rate limited.');
-  assert(Number(limitedChat.headers.get('retry-after')) > 0, 'Rate-limited chat response must include Retry-After.');
-
-  const concurrentIp = '192.0.2.88';
   const concurrentResults = await Promise.all(Array.from({ length: 12 }, async () => {
     const response = await timedFetch(pagesUrl + '/api/chat', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Origin: pagesUrl,
-        'CF-Connecting-IP': concurrentIp,
+        'CF-Connecting-IP': clientIp,
       },
       body: JSON.stringify({ messages: [{ role: 'user', content: 'Check concurrent counter integrity.' }] }),
     });
@@ -199,6 +173,19 @@ try {
   assert(concurrentLimited === 4 && concurrentAllowed === 8,
     'Concurrent requests must produce exactly 8 allowed and 4 rate-limited responses; got ' +
     concurrentAllowed + ' allowed and ' + concurrentLimited + ' limited (' + concurrentResults.join(', ') + ').');
+
+  const limitedChat = await timedFetch(pagesUrl + '/api/chat', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Origin: pagesUrl,
+      'CF-Connecting-IP': clientIp,
+    },
+    body: JSON.stringify({ messages: [{ role: 'user', content: 'One more request.' }] }),
+  });
+  await responseText(limitedChat);
+  assert(limitedChat.status === 429, 'The request after the concurrency burst must be rate limited.');
+  assert(Number(limitedChat.headers.get('retry-after')) > 0, 'Rate-limited chat response must include Retry-After.');
 
   const wrongLeadOrigin = await timedFetch(pagesUrl + '/api/lead', {
     method: 'POST',
