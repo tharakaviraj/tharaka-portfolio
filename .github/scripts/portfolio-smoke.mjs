@@ -10,9 +10,27 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
 
 await access(resolve(outDir, 'index.html'));
 const headerText = await readFile(resolve(outDir, '_headers'), 'utf8');
-for (const required of ['Content-Security-Policy:', 'X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', "script-src-attr 'none'"]) {
+for (const required of [
+  'Content-Security-Policy:',
+  'X-Content-Type-Options: nosniff',
+  'X-Frame-Options: DENY',
+  'Referrer-Policy: strict-origin-when-cross-origin',
+  'Strict-Transport-Security: max-age=31536000; includeSubDomains',
+  'Permissions-Policy:',
+  "script-src-attr 'none'",
+]) {
   assert(headerText.includes(required), 'Missing security header directive: ' + required);
 }
+const cspLine = headerText.split(/\r?\n/).find((line) => line.includes('Content-Security-Policy:')) ?? '';
+for (const directive of ["default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'", "frame-src 'none'"]) {
+  assert(cspLine.includes(directive), 'Missing CSP directive: ' + directive);
+}
+assert(!cspLine.includes("'unsafe-eval'"), 'CSP must not enable unsafe-eval.');
+const scriptSourceDirective = cspLine.split(';').find((part) => part.trim().startsWith('script-src ')) ?? '';
+assert(!scriptSourceDirective.includes('*'), 'CSP script-src must not allow wildcard sources.');
+const staticHtml = await readFile(resolve(outDir, 'index.html'), 'utf8');
+assert(staticHtml.includes('name="_gotcha"'), 'Formspree honeypot field is missing from the static page.');
+assert(staticHtml.includes('https://formspree.io/f/xyewayje'), 'Contact form endpoint is missing from the static page.');
 
 const server = createServer(async (request, response) => {
   try {
@@ -36,8 +54,14 @@ async function browserChecks(browserType) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    const response = await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+    const response = await page.goto(baseUrl + '?utm_source=chatgpt.com&utm_medium=referral&keep=1#about', { waitUntil: 'domcontentloaded' });
     assert(response?.status() === 200, browserType.name() + ': homepage did not return HTTP 200');
+    await page.waitForFunction(() => {
+      const current = new URL(window.location.href);
+      return ![...current.searchParams.keys()].some((key) => key.toLowerCase().startsWith('utm_'));
+    });
+    const cleanedUrl = new URL(page.url());
+    assert(cleanedUrl.searchParams.get('keep') === '1' && cleanedUrl.hash === '#about', browserType.name() + ': URL cleanup should preserve unrelated parameters and section anchors');
     assert((await page.title()).includes('Tharaka Viraj'), browserType.name() + ': page title is missing');
     assert(await page.locator('#hero-title').isVisible(), browserType.name() + ': hero heading is not visible');
     assert(await page.locator('#desktop-nav').isVisible(), browserType.name() + ': desktop navigation is not visible');
@@ -97,14 +121,35 @@ try {
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage();
-    await page.route('https://formspree.io/f/xyewayje', async (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) }));
+    let formRequestCount = 0;
+    await page.route('https://formspree.io/f/xyewayje', async (route) => {
+      formRequestCount += 1;
+      if (formRequestCount === 1) {
+        await route.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ error: 'rate limit' }) });
+        return;
+      }
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) });
+    });
     await page.goto(baseUrl + '#contact', { waitUntil: 'domcontentloaded' });
+
     await page.locator('#sender-name').fill('Portfolio Browser Test');
     await page.locator('#sender-email').fill('browser-test@example.com');
     await page.locator('#sender-message').fill('A local browser test for the contact form. No message is sent to the live endpoint.');
+    const honeypot = page.locator('#form-website');
+    assert(await honeypot.isHidden(), 'Formspree honeypot field must remain hidden from visitors.');
+    assert((await honeypot.getAttribute('name')) === '_gotcha', 'Formspree honeypot field name is incorrect.');
+
+    await page.locator('#sender-name').fill('Portfolio Browser Test');
+    await page.locator('#sender-email').fill('browser-test@example.com');
+    await page.locator('#sender-message').fill('A local browser test for Formspree rate limiting. No message is sent to the live endpoint.');
+    await page.locator('#submit-contact-btn').click();
+    await page.locator('#form-status-banner').filter({ hasText: 'Too many messages were sent recently' }).waitFor({ state: 'visible', timeout: 10000 });
+    assert(formRequestCount === 1, 'Formspree 429 response was not handled.');
+
     await page.locator('#submit-contact-btn').click();
     await page.locator('#form-status-banner').filter({ hasText: 'Message delivered' }).waitFor({ state: 'visible', timeout: 10000 });
-    console.log('Contact form validation and success UI (mocked endpoint): PASS');
+    assert(formRequestCount === 2, 'Contact form did not retry after the mocked rate-limit response.');
+    console.log('Contact form honeypot presence, rate-limit handling and success UI (mocked endpoint): PASS');
   } finally { await browser.close(); }
 
   console.log('PORTFOLIO STATIC BUILD & BROWSER TESTS: PASS');

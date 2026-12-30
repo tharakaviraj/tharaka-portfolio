@@ -16,7 +16,8 @@ on:
       - 'next-env.d.ts'
       - 'scripts/**'
       - '.github/scripts/portfolio-smoke.mjs'
-      - '.github/workflows/build-nextjs-portfolio.yml'
+      - '.github/workflows/**'
+      - '.github/dependabot.yml'
   pull_request:
     branches:
       - main
@@ -31,11 +32,13 @@ on:
       - 'next-env.d.ts'
       - 'scripts/**'
       - '.github/scripts/portfolio-smoke.mjs'
-      - '.github/workflows/build-nextjs-portfolio.yml'
+      - '.github/workflows/**'
+      - '.github/dependabot.yml'
   workflow_dispatch:
 
+# Default to read-only. Only the publish job receives write access.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: portfolio-build-${{ github.ref }}
@@ -45,28 +48,64 @@ jobs:
   build-test-export:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies and resolve lockfile
-        run: npm install --no-audit --no-fund
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Build Next.js static export and CSP hashes
         run: npm run build
-      - name: Test desktop, mobile, project details and contact form
+      - name: Test desktop, mobile, security headers and contact form
         run: npm run test:browser
-      - name: Publish static export to the existing Pages document root
+      - name: Upload tested static export
         if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-static-export
+          path: out/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish-static:
+    if: github.event_name == 'push'
+    needs: build-test-export
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out source for publishing
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download tested static export
+        uses: actions/download-artifact@v4
+        with:
+          name: portfolio-static-export
+          path: out/
+      - name: Publish static export to the existing Pages document root
         run: |
           npm run publish:static
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json index.html 404.html _headers _next profile.png favicon.svg
+          git add index.html 404.html _headers _next profile.png favicon.svg
           if git diff --cached --quiet; then
             echo "Static export is already up to date."
             exit 0
