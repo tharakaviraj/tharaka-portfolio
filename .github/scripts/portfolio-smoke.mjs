@@ -72,19 +72,27 @@ async function browserChecks(browserType) {
     assert((await whatsappButton.getAttribute('href')) === 'https://wa.me/94754913401?text=Hi%20Tharaka%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.', browserType.name() + ': WhatsApp button URL is incorrect');
     assert((await page.locator('[data-testid="whatsapp-number"]').innerText()) === '+94 75 491 3401', browserType.name() + ': displayed WhatsApp number is incorrect');
     assert((await whatsappButton.getAttribute('target')) === '_blank' && (await whatsappButton.getAttribute('rel'))?.includes('noopener'), browserType.name() + ': WhatsApp chat should open safely in a new tab');
-    const heroScene = page.locator('[data-hero-3d]');
-    assert(await heroScene.count() === 1, browserType.name() + ': 3D hero scene is missing');
-    assert(await heroScene.locator('.hero-3d-orbit').count() === 3, browserType.name() + ': 3D orbital rings are missing');
-    assert(await heroScene.locator('.hero-3d-cube-face').count() === 6, browserType.name() + ': 3D cube faces are incomplete');
-    const heroBounds = await heroScene.boundingBox();
-    assert(Boolean(heroBounds && heroBounds.width > 250 && heroBounds.height > 400), browserType.name() + ': 3D hero scene dimensions are invalid');
-    await heroScene.hover({ position: { x: Math.round(heroBounds.width * .82), y: Math.round(heroBounds.height * .25) } });
-    const pointerTilt = await heroScene.evaluate((element) => getComputedStyle(element).getPropertyValue('--pointer-x').trim());
-    assert(pointerTilt !== '0' && pointerTilt !== '', browserType.name() + ': 3D pointer parallax did not respond');
-    await page.mouse.move(0, 0);
+    const heroPhoto = page.locator('[data-hero-photo]');
+    assert(await heroPhoto.count() === 1, browserType.name() + ': static hero photo stage is missing');
+    assert(await heroPhoto.locator('img[alt="Portrait of Tharaka Viraj Chathuranga"]').isVisible(), browserType.name() + ': profile photo is not visible');
+    assert(await heroPhoto.locator('.hero-3d-orbit, .hero-3d-cube, .hero-3d-chip, .hero-3d-star').count() === 0, browserType.name() + ': decorative animation still surrounds the profile photo');
+    const heroBounds = await heroPhoto.boundingBox();
+    assert(Boolean(heroBounds && heroBounds.width > 250 && heroBounds.height > 400), browserType.name() + ': portrait stage dimensions are invalid');
+
+    const ambientScene = page.locator('[data-ambient-3d]');
+    assert(await ambientScene.count() === 1, browserType.name() + ': full-page 3D background is missing');
+    assert(await ambientScene.locator('.ambient-3d-ring').count() === 3, browserType.name() + ': full-page 3D background rings are missing');
+    assert(await ambientScene.locator('.ambient-3d-panel').count() === 2, browserType.name() + ': full-page floating HUD panels are missing');
+    await page.mouse.move(1100, 240);
+    await page.waitForFunction(() => {
+      const value = getComputedStyle(document.querySelector('[data-ambient-3d]')).getPropertyValue('--ambient-x');
+      return Number.parseFloat(value) > 70;
+    }, null, { timeout: 3000 });
+    const pointerGlow = await ambientScene.evaluate((element) => getComputedStyle(element).getPropertyValue('--ambient-x').trim());
+    assert(Number.parseFloat(pointerGlow) > 70, browserType.name() + ': page-wide 3D background did not react to pointer movement');
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    const reducedMotionName = await heroScene.locator('.hero-3d-orbit--one').evaluate((element) => getComputedStyle(element).animationName);
-    assert(reducedMotionName === 'none', browserType.name() + ': reduced-motion preference was not respected');
+    const reducedMotionName = await ambientScene.locator('.ambient-3d-ring--one').evaluate((element) => getComputedStyle(element).animationName);
+    assert(reducedMotionName === 'none', browserType.name() + ': full-page reduced-motion preference was not respected');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
 
     for (const width of [360, 390, 430]) {

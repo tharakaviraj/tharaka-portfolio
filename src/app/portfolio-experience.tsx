@@ -1,9 +1,10 @@
 'use client';
 
 import Image from 'next/image';
+import Ambient3DBackground from './ambient-3d-background';
 import Hero3DScene from './hero-3d-scene';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type FormEvent, type PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState } from 'react';
 
 type Category = 'AI & Full-Stack' | 'Ethical Hacking & NetSec' | 'Hardware & IoT' | 'Local AI & Automation';
 type Filter = 'All' | Category;
@@ -94,8 +95,21 @@ function SectionLabel({ number, children }: { number: string; children: string }
   return <div className="mb-3 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[.2em] text-sky-300"><span className="text-slate-600">{number}</span><span className="h-px w-8 bg-sky-400/50" /><span>{children}</span></div>;
 }
 function ProjectCard({ project, onOpen, index }: { project: Project; onOpen: (project: Project) => void; index: number }) {
+  function trackCardPointer(event: ReactPointerEvent<HTMLElement>) {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    event.currentTarget.style.setProperty('--card-x', `${((event.clientX - bounds.left) / bounds.width * 100).toFixed(1)}%`);
+    event.currentTarget.style.setProperty('--card-y', `${((event.clientY - bounds.top) / bounds.height * 100).toFixed(1)}%`);
+  }
+
+  function resetCardPointer(event: ReactPointerEvent<HTMLElement>) {
+    event.currentTarget.style.setProperty('--card-x', '50%');
+    event.currentTarget.style.setProperty('--card-y', '45%');
+  }
+
   return (
-    <motion.article data-testid="project-card" initial={false} whileHover={{ y: -7, rotateX: 1.4, rotateY: -1.2, scale: 1.01 }} transition={{ type: 'spring', stiffness: 260, damping: 22 }} style={{ transformStyle: 'preserve-3d', perspective: 1100 }} className="project-card-3d group relative flex min-h-[330px] flex-col overflow-hidden rounded-[26px] border border-white/[.09] bg-[#0c1421]/85 p-5 shadow-[0_14px_50px_-34px_rgba(0,0,0,.9)] sm:p-6">
+    <motion.article data-testid="project-card" initial={false} whileHover={{ y: -7, rotateX: 1.4, rotateY: -1.2, scale: 1.01 }} transition={{ type: 'spring', stiffness: 260, damping: 22 }} onPointerMove={trackCardPointer} onPointerLeave={resetCardPointer} style={{ transformStyle: 'preserve-3d', perspective: 1100 }} className="project-card-3d group relative flex min-h-[330px] flex-col overflow-hidden rounded-[26px] border border-white/[.09] bg-[#0c1421]/85 p-5 shadow-[0_14px_50px_-34px_rgba(0,0,0,.9)] sm:p-6">
       <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full blur-3xl transition-opacity duration-500 group-hover:opacity-100" style={{ background: project.accent, opacity: 0.75 }} />
       <div className="relative flex items-start justify-between gap-3">
         <span className="project-card-icon flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[.045] font-mono text-2xl text-sky-200">{project.icon}</span>
@@ -195,6 +209,7 @@ export default function PortfolioExperience() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-hidden">
+        <Ambient3DBackground />
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
           <div className="absolute -left-44 -top-44 h-[34rem] w-[34rem] rounded-full bg-sky-500/[.09] blur-[115px]" />
           <div className="absolute -right-52 top-[34rem] h-[38rem] w-[38rem] rounded-full bg-emerald-500/[.055] blur-[125px]" />
@@ -227,7 +242,7 @@ export default function PortfolioExperience() {
           </AnimatePresence>
         </header>
 
-        <main>
+        <main className="relative z-10">
           <section id="hero" className="relative scroll-mt-24 px-4 pb-20 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8 lg:pt-24">
             <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
               <div className="relative z-10">
@@ -366,7 +381,7 @@ export default function PortfolioExperience() {
           </section>
         </main>
 
-        <footer className="border-t border-white/[.07] px-4 py-8 sm:px-6 lg:px-8">
+        <footer className="relative z-10 border-t border-white/[.07] px-4 py-8 sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><div><p className="font-display text-sm font-bold text-slate-200">THARAKA VIRAJ</p><p className="mt-1 text-[10px] text-slate-600">Cybersecurity · Full-Stack AI · Hardware · Kegalle, Sri Lanka</p></div><div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-500"><a href="https://github.com/tharakaviraj" target="_blank" rel="noopener noreferrer" className="transition hover:text-sky-200">GitHub <ArrowUpRight /></a><a href="mailto:tharaka.viraj7@gmail.com" className="transition hover:text-sky-200">Email</a><a href="#hero" className="transition hover:text-sky-200">Back to top ↑</a></div></div>
           <p className="mx-auto mt-6 max-w-6xl text-center text-[10px] text-slate-700">© 2026 Tharaka Viraj Chathuranga. Built with care.</p>
         </footer>
