@@ -180,7 +180,7 @@ async function testBrowser(browserType, captureScreenshot = false) {
     await page.locator('input[name="name"]').fill("Automated UI Test");
     await page.locator('input[name="email"]').fill("ui-test@example.com");
     await page.locator('textarea[name="message"]').fill("Automated local UI test. No real contact request is sent.");
-    await page.getByTestId("contact-submit").click();
+    await page.locator("#contact-submit").click();
     await page.getByTestId("form-status").waitFor({ state: "visible", timeout: 10_000 });
     assert.match(await page.getByTestId("form-status").innerText(), /Message delivered/i);
 
