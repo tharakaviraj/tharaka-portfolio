@@ -1,0 +1,11 @@
+name = "viraj-portfolio-rate-limiter"
+main = "index.js"
+compatibility_date = "2026-12-30"
+workers_dev = false
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["IpRateLimiter"]
+
+[observability]
+enabled = true

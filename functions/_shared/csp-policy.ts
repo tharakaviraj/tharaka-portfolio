@@ -1,0 +1,2 @@
+// Replaced by scripts/build-security-headers.mjs after the static export is generated.
+export const CONTENT_SECURITY_POLICY = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'self' https://formspree.io mailto:tharaka.viraj7@gmail.com; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://formspree.io; upgrade-insecure-requests";
