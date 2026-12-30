@@ -49,7 +49,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: portfolio-build-${{ github.ref }}
+  group: portfolio-security-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
