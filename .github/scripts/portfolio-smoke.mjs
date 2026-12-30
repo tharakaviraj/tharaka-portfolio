@@ -121,7 +121,7 @@ async function browserChecks(browserType) {
     });
     const chatbot = page.locator('[data-testid="ai-chatbot"]');
     await chatbot.getByRole('button', { name: 'Open VIRAJ AI chat' }).click();
-    await chatbot.getByRole('textbox', { name: 'Your message' }).fill('I want a website built. Can Tharaka contact me on WhatsApp and email?');
+    await chatbot.getByRole('textbox', { name: 'Your message' }).fill('oyata puluwanda eyata emalle ekak haei whtsapp ekak hari danna mata websit ekak hdaganna one');
     await chatbot.getByRole('button', { name: 'Send message' }).click();
     const chatbotLeadForm = chatbot.locator('[data-testid="chatbot-contact-form"]');
     await chatbotLeadForm.waitFor({ state: 'visible', timeout: 5000 });
