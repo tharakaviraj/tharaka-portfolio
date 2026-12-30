@@ -31,7 +31,9 @@ function isContactRequest(value: string): boolean {
     /\b(?:send|write|draft|message|msg|email|whatsapp|call|contact)\b.{0,80}\b(?:me|tharaka|him|you|my|number|details)\b/i.test(value) ||
     /\b(?:i want|i need|i'd like|i would like)\b.{0,80}\b(?:website|web site|contact|quote|service|project|message|email|whatsapp)\b/i.test(value) ||
     /\b(?:website|web site)\b.{0,60}\b(?:hadanna|hadan|build|create|develop|one|ona|need|want)\b/i.test(value) ||
-    /\b(?:mata|mage|eyata|tharaka ta)\b.{0,80}\b(?:message|msg|whatsapp|email|contact|website|web site)\b/i.test(value) ||
+    /\bweb(?:site|sit)\b.{0,80}\b(?:hadanna|hadan|hdaganna|build|create|develop|one|ona|need|want)\b/i.test(value) ||
+    /\b(?:whtsapp|whatsapp|emalle|email|mail)\b.{0,80}\b(?:danna|dapan|yawan|karanna)\b/i.test(value) ||
+    /\b(?:mata|mage|eyata|tharaka ta)\b.{0,80}\b(?:message|msg|whatsapp|whtsapp|email|emalle|contact|website|websit|web site)\b/i.test(value) ||
     /(?:මට|මගේ|ඔබට).{0,80}(?:පණිවිඩ|වට්ස්ඇප්|ඊමේල්|වෙබ් අඩවිය|වෙබ්සයිට්|කතා කරන්න|සම්බන්ධ)/u.test(value) ||
     /(?:message|msg|whatsapp|email|contact).{0,60}(?:danna|dapan|yawan|karanna|hadanna)/i.test(value)
   );
