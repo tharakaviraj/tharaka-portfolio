@@ -849,6 +849,29 @@
 
     <!-- CONTACT SECTION -->
     <section id="contact" class="border-t border-white/[0.07] py-20 sm:py-24">
+      <div class="scroll-reveal surface-card group relative mb-10 overflow-hidden rounded-3xl border border-sky-400/20 p-6 sm:p-8">
+        <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 12% 0%, rgba(56,189,248,0.16), transparent 45%), linear-gradient(120deg, rgba(16,185,129,0.07), transparent 65%);"></div>
+        <div class="relative z-10 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-sky-300">Featured Build · Global Multiplayer</span>
+            <h3 class="mt-3 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">CHESS ARENA PRO</h3>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+              A global online chess platform featuring Google authentication, multiplayer gameplay, real-time communication, and a modern dark gaming interface.
+            </p>
+            <p class="mt-3 font-mono text-[11px] leading-relaxed text-slate-400">
+              Cloudflare Workers · Neon PostgreSQL · Google OAuth · GitHub Actions
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <a href="https://chess-arena-pro.softviraj.workers.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-400 px-5 py-3 text-xs font-bold text-slate-950 shadow-lg shadow-sky-950/20 transition-all hover:bg-sky-300">
+              Play Live Demo <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/softviraj-cell/chess-arena-pro" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-3 text-xs font-semibold text-slate-200 transition-all hover:bg-white/[0.1]">
+              Source Code <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
       <div class="grid gap-10 lg:grid-cols-12">
         <div class="lg:col-span-5">
           <div class="scroll-reveal">
@@ -1036,6 +1059,8 @@
         <button id="modal-secondary-close" type="button" class="rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-white/[0.1] transition-all">
           Close
         </button>
+        <a id="modal-live-demo-cta" href="#" target="_blank" rel="noopener noreferrer" class="hidden rounded-xl bg-sky-400 px-4 py-2.5 text-xs font-bold text-slate-950 hover:bg-sky-300 transition-all">Live Demo ↗</a>
+        <a id="modal-source-cta" href="#" target="_blank" rel="noopener noreferrer" class="hidden rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-slate-200 hover:bg-white/[0.1] transition-all">Source Code ↗</a>
         <a id="modal-mail-cta" href="mailto:tharaka.viraj7@gmail.com" class="rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 font-mono text-xs font-medium text-sky-300 hover:bg-white/[0.1] transition-all">
           tharaka.viraj7@gmail.com
         </a>
@@ -1078,6 +1103,24 @@
       }
 
       const PROJECTS = [
+        {
+          id: 'chess-arena-pro',
+          title: 'CHESS ARENA PRO',
+          category: 'AI & Full-Stack',
+          summary: 'A global online chess platform featuring Google authentication, multiplayer gameplay, real-time communication, and a modern dark gaming interface.',
+          metric: 'GLOBAL ONLINE CHESS · MULTIPLAYER',
+          role: 'Creator & Full-Stack Developer',
+          gradient: 'linear-gradient(135deg, rgba(56,189,248,0.26), rgba(16,185,129,0.20), rgba(139,92,246,0.18))',
+          liveUrl: 'https://chess-arena-pro.softviraj.workers.dev/',
+          sourceUrl: 'https://github.com/softviraj-cell/chess-arena-pro',
+          description: 'CHESS ARENA PRO is an online chess platform built for players to connect and play through a modern, responsive interface. It includes Google sign-in, multiplayer gameplay, real-time game communication, and a Cloudflare Workers backend backed by Neon PostgreSQL.',
+          highlights: [
+            'Google authentication with server-side token verification before issuing an authenticated session.',
+            'Multiplayer chess gameplay with real-time communication and a responsive dark gaming interface.',
+            'Cloudflare Workers deployment with Neon PostgreSQL persistence and GitHub Actions automation.'
+          ],
+          tags: ['Cloudflare Workers', 'Neon PostgreSQL', 'Google OAuth', 'GitHub Actions', 'Online Chess']
+        },
         {
           id: 'viraj-ai-studio',
           title: 'VIRAJ AI STUDIO 1.3',
@@ -1487,6 +1530,34 @@
 
             article.appendChild(topWrap);
             article.appendChild(tagsWrap);
+
+            if (typeof project.liveUrl === 'string' && project.liveUrl.startsWith('https://')) {
+              const actionsWrap = document.createElement('div');
+              actionsWrap.className = 'mt-5 flex flex-wrap gap-2 border-t border-white/[0.06] pt-4';
+
+              const liveLink = document.createElement('a');
+              liveLink.href = project.liveUrl;
+              liveLink.target = '_blank';
+              liveLink.rel = 'noopener noreferrer';
+              liveLink.className = 'inline-flex items-center gap-2 rounded-xl bg-sky-400 px-3.5 py-2.5 text-xs font-bold text-slate-950 transition-all hover:bg-sky-300';
+              liveLink.textContent = 'Live Demo ↗';
+              liveLink.addEventListener('click', (event) => event.stopPropagation());
+              actionsWrap.appendChild(liveLink);
+
+              if (typeof project.sourceUrl === 'string' && project.sourceUrl.startsWith('https://')) {
+                const sourceLink = document.createElement('a');
+                sourceLink.href = project.sourceUrl;
+                sourceLink.target = '_blank';
+                sourceLink.rel = 'noopener noreferrer';
+                sourceLink.className = 'inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs font-medium text-slate-200 transition-all hover:bg-white/[0.1]';
+                sourceLink.textContent = 'Source Code ↗';
+                sourceLink.addEventListener('click', (event) => event.stopPropagation());
+                actionsWrap.appendChild(sourceLink);
+              }
+
+              article.appendChild(actionsWrap);
+            }
+
             fragment.appendChild(article);
           });
 
@@ -1546,6 +1617,29 @@
           setSafeText(document.getElementById('modal-project-role'), project.role);
           const bannerEl = document.getElementById('modal-project-banner');
           if (bannerEl) bannerEl.style.background = project.gradient;
+
+          const liveDemoCta = document.getElementById('modal-live-demo-cta');
+          if (liveDemoCta) {
+            if (typeof project.liveUrl === 'string' && project.liveUrl.startsWith('https://')) {
+              liveDemoCta.href = project.liveUrl;
+              liveDemoCta.classList.remove('hidden');
+            } else {
+              liveDemoCta.removeAttribute('href');
+              liveDemoCta.classList.add('hidden');
+            }
+          }
+
+          const sourceCta = document.getElementById('modal-source-cta');
+          if (sourceCta) {
+            if (typeof project.sourceUrl === 'string' && project.sourceUrl.startsWith('https://')) {
+              sourceCta.href = project.sourceUrl;
+              sourceCta.classList.remove('hidden');
+            } else {
+              sourceCta.removeAttribute('href');
+              sourceCta.classList.add('hidden');
+            }
+          }
+
           setSafeText(document.getElementById('modal-project-description'), project.description);
 
           const highlightsList = document.getElementById('modal-project-highlights');
