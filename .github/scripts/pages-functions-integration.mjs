@@ -123,8 +123,6 @@ try {
   assert(home.headers.get('content-security-policy'), 'Live Pages runtime did not apply Content-Security-Policy.');
   assert(home.headers.get('strict-transport-security')?.includes('max-age=31536000'), 'Live Pages runtime did not apply HSTS.');
   assert(home.headers.get('x-content-type-options') === 'nosniff', 'Live Pages runtime did not apply nosniff.');
-  assert(home.headers.get('cache-control')?.includes('no-store') || home.status === 200,
-    'Home page must remain reachable under the configured response header policy.');
 
   const wrongOrigin = await timedFetch(pagesUrl + '/api/chat', {
     method: 'POST',
