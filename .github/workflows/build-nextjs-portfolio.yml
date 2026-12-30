@@ -79,6 +79,7 @@ jobs:
       - name: Test desktop, mobile, security headers and contact form
         run: npm run test:browser
       - name: Test Cloudflare Pages Functions and Durable Object runtime
+        timeout-minutes: 6
         run: node .github/scripts/pages-functions-integration.mjs
       - name: Upload tested static export
         if: github.event_name == 'push'
