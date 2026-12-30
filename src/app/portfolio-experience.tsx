@@ -381,9 +381,18 @@ export default function PortfolioExperience() {
           </section>
         </main>
 
-        <footer className="relative z-10 border-t border-white/[.07] px-4 py-8 sm:px-6 lg:px-8">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><div><p className="font-display text-sm font-bold text-slate-200">THARAKA VIRAJ</p><p className="mt-1 text-[10px] text-slate-600">Cybersecurity · Full-Stack AI · Hardware · Kegalle, Sri Lanka</p></div><div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-500"><a href="mailto:tharaka.viraj7@gmail.com" className="transition hover:text-sky-200">Email</a><a href="#hero" className="transition hover:text-sky-200">Back to top ↑</a></div></div>
-          <p className="mx-auto mt-6 max-w-6xl text-center text-[10px] text-slate-700">© 2026 Tharaka Viraj Chathuranga. Built with care.</p>
+        <footer className="relative z-10 border-t border-white/[.09] px-4 py-9 sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
+            <div className="space-y-2">
+              <p className="font-display text-sm font-bold tracking-wide text-slate-100">THARAKA VIRAJ</p>
+              <p className="text-xs font-medium leading-relaxed tracking-wide text-slate-400 sm:text-sm">Cybersecurity · Full-Stack AI · Hardware · Kegalle, Sri Lanka</p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-slate-400">
+              <a href="mailto:tharaka.viraj7@gmail.com" className="transition-colors hover:text-sky-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300">Email</a>
+              <a href="#hero" className="transition-colors hover:text-sky-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300">Back to top ↑</a>
+            </div>
+          </div>
+          <p className="mx-auto mt-6 max-w-6xl border-t border-white/[.06] pt-4 text-center text-[11px] font-medium tracking-wide text-slate-500 sm:text-xs">© 2026 Tharaka Viraj Chathuranga. Built with care.</p>
         </footer>
 
 
