@@ -59,7 +59,7 @@ async function browserChecks(browserType) {
     }
 
     await page.locator('#filter-ai-fullstack').click();
-    assert(await page.locator('[data-testid="project-card"]').count() === 3, browserType.name() + ': project category filter failed');
+    await page.waitForFunction(() => document.querySelectorAll('[data-testid="project-card"]').length === 3, null, { timeout: 5000 });
     await page.locator('[data-project-open="chess-arena-pro"]').click();
     assert(await page.locator('#project-dialog').isVisible(), browserType.name() + ': project details dialog did not open');
     assert((await page.locator('#project-dialog-title').innerText()).includes('CHESS ARENA PRO'), browserType.name() + ': project detail title is wrong');
