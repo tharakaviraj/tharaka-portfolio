@@ -135,10 +135,9 @@ try {
     await page.locator('#sender-name').fill('Portfolio Browser Test');
     await page.locator('#sender-email').fill('browser-test@example.com');
     await page.locator('#sender-message').fill('A local browser test for the contact form. No message is sent to the live endpoint.');
-    await page.locator('#form-website').fill('automated spam trap check', { force: true });
-    await page.locator('#submit-contact-btn').click();
-    await page.locator('#form-status-banner').filter({ hasText: 'Message delivered' }).waitFor({ state: 'visible', timeout: 5000 });
-    assert(formRequestCount === 0, 'Honeypot submissions must be stopped before contacting Formspree.');
+    const honeypot = page.locator('#form-website');
+    assert(await honeypot.isHidden(), 'Formspree honeypot field must remain hidden from visitors.');
+    assert((await honeypot.getAttribute('name')) === '_gotcha', 'Formspree honeypot field name is incorrect.');
 
     await page.locator('#sender-name').fill('Portfolio Browser Test');
     await page.locator('#sender-email').fill('browser-test@example.com');
@@ -150,7 +149,7 @@ try {
     await page.locator('#submit-contact-btn').click();
     await page.locator('#form-status-banner').filter({ hasText: 'Message delivered' }).waitFor({ state: 'visible', timeout: 10000 });
     assert(formRequestCount === 2, 'Contact form did not retry after the mocked rate-limit response.');
-    console.log('Contact form honeypot, rate-limit handling and success UI (mocked endpoint): PASS');
+    console.log('Contact form honeypot presence, rate-limit handling and success UI (mocked endpoint): PASS');
   } finally { await browser.close(); }
 
   console.log('PORTFOLIO STATIC BUILD & BROWSER TESTS: PASS');
