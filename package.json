@@ -1,12 +1,28 @@
 {
   "name": "tharaka-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
-    "build": "npm run build:css",
-    "build:css": "tailwindcss -c tailwind.config.cjs -i ./assets/tailwind.input.css -o ./assets/tailwind.css --minify"
+    "dev": "next dev",
+    "build": "next build && node scripts/build-security-headers.mjs",
+    "start": "next start",
+    "test:browser": "node .github/scripts/portfolio-smoke.mjs",
+    "publish:static": "node scripts/publish-static-export.mjs"
+  },
+  "dependencies": {
+    "motion": "15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "tailwindcss": "3.4.17"
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22.19.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "playwright": "1.66.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9.3"
   }
 }

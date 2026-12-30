@@ -1,0 +1,75 @@
+name: Next.js portfolio build, browser tests and Pages export
+
+on:
+  push:
+    branches:
+      - main
+      - redesign/nextjs-modern-portfolio
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'postcss.config.mjs'
+      - 'tsconfig.json'
+      - 'next-env.d.ts'
+      - 'scripts/**'
+      - '.github/scripts/portfolio-smoke.mjs'
+      - '.github/workflows/build-nextjs-portfolio.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'postcss.config.mjs'
+      - 'tsconfig.json'
+      - 'next-env.d.ts'
+      - 'scripts/**'
+      - '.github/scripts/portfolio-smoke.mjs'
+      - '.github/workflows/build-nextjs-portfolio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies and resolve lockfile
+        run: npm install --no-audit --no-fund
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Build Next.js static export and CSP hashes
+        run: npm run build
+      - name: Test desktop, mobile, project details and contact form
+        run: npm run test:browser
+      - name: Publish static export to the existing Pages document root
+        if: github.event_name == 'push'
+        run: |
+          npm run publish:static
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json index.html 404.html _headers _next profile.png favicon.svg
+          if git diff --cached --quiet; then
+            echo "Static export is already up to date."
+            exit 0
+          fi
+          git commit -m "Publish Next.js static portfolio export"
+          git push origin HEAD
