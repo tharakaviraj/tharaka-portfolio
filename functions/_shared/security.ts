@@ -15,6 +15,7 @@ interface RateLimiterNamespace {
 
 export interface SecurityEnv {
   RATE_LIMITER?: RateLimiterNamespace;
+  RATE_LIMITER_HASH_SECRET?: string;
   CF_PAGES_BRANCH?: string;
 }
 
@@ -35,16 +36,24 @@ function jsonError(message: string, status: number, extraHeaders: Record<string,
 }
 
 /**
- * Read JSON with a hard byte limit before decoding or parsing it.
- * This also protects requests that omit or misstate Content-Length.
+ * Read a request body as a bounded stream. The byte ceiling is enforced even
+ * when Content-Length is absent, misleading, or supplied by a chunked client.
  */
 export async function readJsonBody<T>(request: Request, maxBytes: number): Promise<JsonBodyResult<T>> {
+  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > 1_000_000) {
+    return { ok: false, response: jsonError('Invalid request size configuration.', 500) };
+  }
+
   const contentLength = request.headers.get('Content-Length');
   if (contentLength !== null) {
     if (!/^\d+$/.test(contentLength.trim())) {
       return { ok: false, response: jsonError('Invalid Content-Length header.', 400) };
     }
-    if (Number(contentLength) > maxBytes) {
+    const declaredLength = Number(contentLength);
+    if (!Number.isSafeInteger(declaredLength)) {
+      return { ok: false, response: jsonError('Invalid Content-Length header.', 400) };
+    }
+    if (declaredLength > maxBytes) {
       return { ok: false, response: jsonError('Request body is too large.', 413) };
     }
   }
@@ -63,7 +72,7 @@ export async function readJsonBody<T>(request: Request, maxBytes: number): Promi
       if (part.done) break;
       totalBytes += part.value.byteLength;
       if (totalBytes > maxBytes) {
-        await reader.cancel();
+        await reader.cancel().catch(() => undefined);
         return { ok: false, response: jsonError('Request body is too large.', 413) };
       }
       chunks.push(part.value);
@@ -94,8 +103,9 @@ export async function readJsonBody<T>(request: Request, maxBytes: number): Promi
 }
 
 /**
- * Apply a per-IP, per-endpoint fixed-window limit using one strongly-consistent
- * Durable Object per hashed client identifier. Raw IP addresses are never stored.
+ * Use an HMAC-SHA-256 pseudonym for the Cloudflare-provided client IP.
+ * A secret key prevents offline dictionary matching of the resulting
+ * Durable Object names. Raw IP values are never written to storage.
  */
 export async function enforceRateLimit(
   request: Request,
@@ -105,7 +115,8 @@ export async function enforceRateLimit(
   windowMs: number,
 ): Promise<Response | null> {
   const namespace = env.RATE_LIMITER;
-  if (!namespace) {
+  const secret = env.RATE_LIMITER_HASH_SECRET;
+  if (!namespace || typeof secret !== 'string' || new TextEncoder().encode(secret).byteLength < 32) {
     return jsonError('Security rate limiter is temporarily unavailable. Please try again shortly.', 503);
   }
 
@@ -115,7 +126,14 @@ export async function enforceRateLimit(
   }
 
   try {
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(clientIp));
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign'],
+    );
+    const digest = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(clientIp));
     const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
     const branch = env.CF_PAGES_BRANCH || 'development';
     const bucketName = branch + ':' + scope + ':' + hash;
@@ -132,7 +150,7 @@ export async function enforceRateLimit(
     }
     return null;
   } catch {
-    // Fail closed: an unavailable limiter must not silently disable protection.
+    // Fail closed: a missing or failing security dependency never disables the limit.
     return jsonError('Security rate limiter is temporarily unavailable. Please try again shortly.', 503);
   }
 }
