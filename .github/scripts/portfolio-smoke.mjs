@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
-import { access, stat, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { access, readdir, stat, readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { chromium, firefox, webkit } from 'playwright';
@@ -12,23 +13,54 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
 await access(resolve(outDir, 'index.html'));
 const headerText = await readFile(resolve(outDir, '_headers'), 'utf8');
 for (const required of [
-  'Content-Security-Policy:',
   'X-Content-Type-Options: nosniff',
   'X-Frame-Options: DENY',
   'Referrer-Policy: strict-origin-when-cross-origin',
   'Strict-Transport-Security: max-age=31536000; includeSubDomains',
   'Permissions-Policy:',
-  "script-src-attr 'none'",
 ]) {
   assert(headerText.includes(required), 'Missing security header directive: ' + required);
 }
-const cspLine = headerText.split(/\r?\n/).find((line) => line.includes('Content-Security-Policy:')) ?? '';
-for (const directive of ["default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'", "frame-src 'none'"]) {
-  assert(cspLine.includes(directive), 'Missing CSP directive: ' + directive);
+assert(!headerText.includes('Content-Security-Policy:'), 'Large CSP must not be emitted through the limited Pages _headers file.');
+for (const line of headerText.split(/\\r?\\n/)) {
+  assert(line.length <= 2000, 'A Cloudflare Pages _headers line exceeds the 2,000-character limit.');
 }
-assert(!cspLine.includes("'unsafe-eval'"), 'CSP must not enable unsafe-eval.');
-const scriptSourceDirective = cspLine.split(';').find((part) => part.trim().startsWith('script-src ')) ?? '';
+
+const policyModule = await readFile(resolve('functions/_shared/csp-policy.ts'), 'utf8');
+const policyMatch = policyModule.match(/^export const CONTENT_SECURITY_POLICY = (".*");$/m);
+assert(policyMatch, 'Generated runtime CSP policy module is missing or invalid.');
+const cspPolicy = JSON.parse(policyMatch[1]);
+for (const directive of [
+  "default-src 'self'", "base-uri 'self'", "object-src 'none'",
+  "frame-ancestors 'none'", "frame-src 'none'", "script-src-attr 'none'",
+]) {
+  assert(cspPolicy.includes(directive), 'Missing CSP directive: ' + directive);
+}
+assert(!cspPolicy.includes("'unsafe-eval'"), 'CSP must not enable unsafe-eval.');
+const scriptSourceDirective = cspPolicy.split(';').find((part) => part.trim().startsWith('script-src ')) ?? '';
 assert(!scriptSourceDirective.includes('*'), 'CSP script-src must not allow wildcard sources.');
+
+const expectedInlineHashes = new Set();
+async function collectInlineScriptHashes(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const fullPath = resolve(directory, entry.name);
+    if (entry.isDirectory()) {
+      await collectInlineScriptHashes(fullPath);
+      continue;
+    }
+    if (extname(entry.name).toLowerCase() !== '.html') continue;
+    const html = await readFile(fullPath, 'utf8');
+    for (const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)) {
+      if (/\\bsrc\\s*=/i.test(match[1]) || !match[2]) continue;
+      expectedInlineHashes.add("'sha256-" + createHash('sha256').update(match[2], 'utf8').digest('base64') + "'");
+    }
+  }
+}
+await collectInlineScriptHashes(outDir);
+for (const hash of expectedInlineHashes) {
+  assert(scriptSourceDirective.includes(hash), 'CSP does not authorize an emitted inline script hash: ' + hash);
+}
+assert(expectedInlineHashes.size > 0, 'Expected inline scripts were not found in the static export.');
 const staticHtml = await readFile(resolve(outDir, 'index.html'), 'utf8');
 
 const ignoredFiles = ['.env', '.env.local', '.env.production', '.dev.vars', '.dev.vars.local'];
@@ -66,7 +98,9 @@ const server = createServer(async (request, response) => {
       try { await access(htmlRoute); filePath = htmlRoute; }
       catch { filePath = resolve(outDir, '404.html'); }
     }
-    response.setHeader('Content-Type', mimeTypes[extname(filePath)] || 'application/octet-stream');
+    const contentType = mimeTypes[extname(filePath)] || 'application/octet-stream';
+    response.setHeader('Content-Type', contentType);
+    if (contentType.toLowerCase().includes('text/html')) response.setHeader('Content-Security-Policy', cspPolicy);
     createReadStream(filePath).on('error', () => response.writeHead(404).end()).pipe(response);
   } catch { response.writeHead(400).end('Bad request'); }
 });
