@@ -126,6 +126,21 @@ export default function PortfolioExperience() {
   const visibleProjects = useMemo(() => activeFilter === 'All' ? projects : projects.filter((project) => project.category === activeFilter), [activeFilter]);
 
   useEffect(() => {
+    const currentUrl = new URL(window.location.href);
+    let changed = false;
+    for (const key of [...currentUrl.searchParams.keys()]) {
+      if (key.toLowerCase().startsWith('utm_')) {
+        currentUrl.searchParams.delete(key);
+        changed = true;
+      }
+    }
+    if (changed) {
+      const cleanPath = currentUrl.pathname + currentUrl.search + currentUrl.hash;
+      window.history.replaceState(window.history.state, '', cleanPath);
+    }
+  }, []);
+
+  useEffect(() => {
     if (!activeProject) return;
     const previousFocus = document.activeElement as HTMLElement | null;
     closeModalRef.current?.focus();
