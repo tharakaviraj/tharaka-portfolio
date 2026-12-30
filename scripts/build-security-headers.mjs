@@ -27,7 +27,7 @@ async function collectHtml(directory) {
 await collectHtml(outputDir);
 const scriptSources = ["'self'", ...[...inlineHashes].sort()].join(' ');
 const policy = [
-  "default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'",
+  "default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'", "frame-src 'none'",
   "form-action 'self' https://formspree.io mailto:tharaka.viraj7@gmail.com",
   'script-src ' + scriptSources, "script-src-attr 'none'", "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:", "font-src 'self' data:", "connect-src 'self' https://formspree.io",
