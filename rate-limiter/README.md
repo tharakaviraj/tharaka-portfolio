@@ -1,16 +1,33 @@
 # Portfolio rate limiter
 
 This Worker hosts the strongly consistent Durable Object used by the portfolio's
-Cloudflare Pages Functions.
+Cloudflare Pages Functions. It is a private Durable Object host and does not
+expose a public `workers.dev` endpoint.
 
 - A separate Durable Object is selected for each deployment branch, endpoint and
-  SHA-256 hash of the Cloudflare-provided client IP.
-- Raw client IP addresses are not written to Durable Object storage.
+  HMAC-SHA-256 pseudonym of the Cloudflare-provided client IP.
+- A 256-bit secret key prevents offline dictionary matching of client identifiers.
+- Raw client IP addresses are not written to Durable Object names or storage.
 - Chat limit: 8 requests per minute per client.
-- Contact lead limit: 3 requests per minute per client.
+- Contact limit: 3 parseable submissions per minute per client, including invalid forms.
 - SQLite performs each counter increment as one atomic UPSERT.
 - An alarm removes expired counter data.
-- The Worker does not expose a public rate-limit API; its HTTP handler returns 404.
+- If the namespace or HMAC secret is missing, rate limiting fails closed with HTTP 503.
+
+## Required Pages secret
+
+Set `RATE_LIMITER_HASH_SECRET` as an encrypted secret in both the Preview and
+Production environments of the `tharaka-portfolio` Pages project. Use a
+cryptographically random value with at least 32 bytes of entropy. Never commit
+it to Git, put it in a Wrangler vars block, or expose it in logs.
+
+The live Pages project must also have the `RATE_LIMITER` Durable Object namespace
+binding in both Preview and Production. It must point to the namespace created by
+the `IpRateLimiter` class in this Worker. Keep the production Workers AI binding
+named `AI` intact.
+
+Rotating the HMAC secret changes client identifiers and resets active rate-limit
+windows. Rotate only when needed, and update Preview and Production together.
 
 ## Deploy the Worker
 
@@ -22,17 +39,16 @@ $env:CLOUDFLARE_ACCOUNT_ID = "YOUR_ACCOUNT_ID"
 npx wrangler@4 deploy --config rate-limiter/wrangler.toml
 ```
 
-Then bind the created Durable Object namespace to the Pages project using the
-binding name `RATE_LIMITER` in both Production and Preview. The binding's
-namespace must be the namespace created by the `IpRateLimiter` class in this
-Worker. Redeploy the Pages project after adding the binding.
+The Worker is configured with `workers_dev = false` because Pages uses the
+Durable Object namespace binding directly; a public Worker URL is unnecessary.
 
-The live project binding is provisioned as part of the Security Update 1.0 rollout.
 For repeatable Worker deployments from GitHub Actions, configure repository
-Actions secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+Actions secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run
+the manual **Deploy portfolio rate limiter Worker** workflow.
 
 ## Local integration tests
 
-The repository integration test starts this Worker locally and attaches its
-Durable Object to `wrangler pages dev`. It does not submit contact forms to
-Formspree and does not invoke a live AI model.
+The repository integration test starts the Worker locally and attaches its
+Durable Object to `wrangler pages dev`. It injects a test-only HMAC key through
+the CLI and never uses the Production or Preview secret. It does not submit
+contact forms to Formspree and does not invoke a live AI model.
