@@ -39,7 +39,11 @@ const server = createServer(async (request, response) => {
     if (requested !== outDir && !requested.startsWith(outDir + sep)) { response.writeHead(403).end('Forbidden'); return; }
     let filePath = requested;
     try { const info = await stat(filePath); if (info.isDirectory()) filePath = resolve(filePath, 'index.html'); }
-    catch { filePath = resolve(outDir, '404.html'); }
+    catch {
+      const htmlRoute = filePath + '.html';
+      try { await access(htmlRoute); filePath = htmlRoute; }
+      catch { filePath = resolve(outDir, '404.html'); }
+    }
     response.setHeader('Content-Type', mimeTypes[extname(filePath)] || 'application/octet-stream');
     createReadStream(filePath).on('error', () => response.writeHead(404).end()).pipe(response);
   } catch { response.writeHead(400).end('Bad request'); }
@@ -146,6 +150,40 @@ async function browserChecks(browserType) {
     assert(chatbotLeadPayload?.consent === true, browserType.name() + ': chatbot contact request did not include consent');
     assert(await chatbotLeadForm.getByRole('link', { name: 'Open WhatsApp and send the same details' }).isVisible(), browserType.name() + ': WhatsApp handoff link is missing');
     console.log(browserType.name() + ' chatbot contact request and WhatsApp handoff (mocked endpoint): PASS');
+
+    const routeChecks = [
+      ['/explore', 'Explore the engineering workspace'],
+      ['/case-studies', 'Project case studies'],
+      ['/resume', 'Technical resume'],
+      ['/blog', 'Tech blog & build logs'],
+      ['/status', 'Live system status'],
+      ['/achievements', 'Achievements & verified credentials'],
+      ['/blog/static-site-security-baseline', 'A practical security baseline'],
+      ['/blog/local-ai-ollama-qwen', 'Running local AI workflows'],
+      ['/blog/isolated-cybersecurity-lab', 'Building an isolated cybersecurity practice lab'],
+    ];
+    for (const [path, expectedHeading] of routeChecks) {
+      const routeResponse = await page.goto(baseUrl + path, { waitUntil: 'domcontentloaded' });
+      assert(routeResponse?.status() === 200, browserType.name() + ': ' + path + ' did not return HTTP 200');
+      const heading = await page.locator('h1').innerText();
+      assert(heading.toLowerCase().includes(expectedHeading.toLowerCase()), browserType.name() + ': unexpected heading for ' + path + ': ' + heading);
+    }
+    await page.goto(baseUrl + '/case-studies', { waitUntil: 'domcontentloaded' });
+    assert(await page.locator('article').count() >= 3, browserType.name() + ': project case study cards are missing');
+    await page.goto(baseUrl + '/resume', { waitUntil: 'domcontentloaded' });
+    assert(await page.locator('#resume-print-area').count() === 1, browserType.name() + ': printable resume document is missing');
+    await page.evaluate(() => { window.__portfolioPrintTest = false; window.print = () => { window.__portfolioPrintTest = true; }; });
+    await page.locator('#resume-print-button').click();
+    assert(await page.evaluate(() => window.__portfolioPrintTest === true), browserType.name() + ': resume print button did not invoke browser print');
+    await page.goto(baseUrl + '/blog', { waitUntil: 'domcontentloaded' });
+    assert(await page.locator('a[href^="/blog/"]').count() >= 3, browserType.name() + ': blog article links are missing');
+    await page.goto(baseUrl + '/status', { waitUntil: 'domcontentloaded' });
+    assert(await page.locator('#status-dashboard').isVisible(), browserType.name() + ': live status dashboard is missing');
+    await page.goto(baseUrl + '/achievements', { waitUntil: 'domcontentloaded' });
+    assert((await page.locator('body').innerText()).includes('No certificate has been published in this portfolio yet.'), browserType.name() + ': certificate verification placeholder is missing');
+    await page.goto(baseUrl + '/explore', { waitUntil: 'domcontentloaded' });
+    assert(await page.locator('a[href="/case-studies"], a[href="/resume"], a[href="/blog"], a[href="/status"], a[href="/achievements"]').count() >= 5, browserType.name() + ': Explore hub does not link to all five new modules');
+    console.log(browserType.name() + ' new portfolio routes, case studies, resume print, blog, status and achievements: PASS');
 
     assert(errors.length === 0, browserType.name() + ' JavaScript errors: ' + errors.join(' | '));
     console.log(browserType.name() + ' desktop, menu, projects and dialog: PASS');
