@@ -43,6 +43,11 @@ async function browserChecks(browserType) {
     assert(await page.locator('#desktop-nav').isVisible(), browserType.name() + ': desktop navigation is not visible');
     assert(await page.locator('#mobile-menu-button').isHidden(), browserType.name() + ': mobile menu button should be hidden on desktop');
     assert(await page.locator('#projects').isVisible(), browserType.name() + ': projects section is missing');
+    const whatsappButton = page.locator('[data-testid="whatsapp-contact-link"]');
+    assert(await whatsappButton.isVisible(), browserType.name() + ': direct WhatsApp button is missing');
+    assert((await whatsappButton.getAttribute('href')) === 'https://wa.me/94754913401?text=Hi%20Tharaka%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.', browserType.name() + ': WhatsApp button URL is incorrect');
+    assert((await page.locator('[data-testid="whatsapp-number"]').innerText()) === '+94 75 491 3401', browserType.name() + ': displayed WhatsApp number is incorrect');
+    assert((await whatsappButton.getAttribute('target')) === '_blank' && (await whatsappButton.getAttribute('rel'))?.includes('noopener'), browserType.name() + ': WhatsApp chat should open safely in a new tab');
     const heroScene = page.locator('[data-hero-3d]');
     assert(await heroScene.count() === 1, browserType.name() + ': 3D hero scene is missing');
     assert(await heroScene.locator('.hero-3d-orbit').count() === 3, browserType.name() + ': 3D orbital rings are missing');
