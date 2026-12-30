@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Ambient3DBackground from './ambient-3d-background';
 import Hero3DScene from './hero-3d-scene';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type FormEvent, type PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState } from 'react';
 
 type Category = 'AI & Full-Stack' | 'Ethical Hacking & NetSec' | 'Hardware & IoT' | 'Local AI & Automation';
 type Filter = 'All' | Category;
@@ -95,8 +95,21 @@ function SectionLabel({ number, children }: { number: string; children: string }
   return <div className="mb-3 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[.2em] text-sky-300"><span className="text-slate-600">{number}</span><span className="h-px w-8 bg-sky-400/50" /><span>{children}</span></div>;
 }
 function ProjectCard({ project, onOpen, index }: { project: Project; onOpen: (project: Project) => void; index: number }) {
+  function trackCardPointer(event: ReactPointerEvent<HTMLElement>) {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    event.currentTarget.style.setProperty('--card-x', `${((event.clientX - bounds.left) / bounds.width * 100).toFixed(1)}%`);
+    event.currentTarget.style.setProperty('--card-y', `${((event.clientY - bounds.top) / bounds.height * 100).toFixed(1)}%`);
+  }
+
+  function resetCardPointer(event: ReactPointerEvent<HTMLElement>) {
+    event.currentTarget.style.setProperty('--card-x', '50%');
+    event.currentTarget.style.setProperty('--card-y', '45%');
+  }
+
   return (
-    <motion.article data-testid="project-card" initial={false} whileHover={{ y: -7, rotateX: 1.4, rotateY: -1.2, scale: 1.01 }} transition={{ type: 'spring', stiffness: 260, damping: 22 }} style={{ transformStyle: 'preserve-3d', perspective: 1100 }} className="project-card-3d group relative flex min-h-[330px] flex-col overflow-hidden rounded-[26px] border border-white/[.09] bg-[#0c1421]/85 p-5 shadow-[0_14px_50px_-34px_rgba(0,0,0,.9)] sm:p-6">
+    <motion.article data-testid="project-card" initial={false} whileHover={{ y: -7, rotateX: 1.4, rotateY: -1.2, scale: 1.01 }} transition={{ type: 'spring', stiffness: 260, damping: 22 }} onPointerMove={trackCardPointer} onPointerLeave={resetCardPointer} style={{ transformStyle: 'preserve-3d', perspective: 1100 }} className="project-card-3d group relative flex min-h-[330px] flex-col overflow-hidden rounded-[26px] border border-white/[.09] bg-[#0c1421]/85 p-5 shadow-[0_14px_50px_-34px_rgba(0,0,0,.9)] sm:p-6">
       <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full blur-3xl transition-opacity duration-500 group-hover:opacity-100" style={{ background: project.accent, opacity: 0.75 }} />
       <div className="relative flex items-start justify-between gap-3">
         <span className="project-card-icon flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[.045] font-mono text-2xl text-sky-200">{project.icon}</span>
