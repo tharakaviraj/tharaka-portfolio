@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/224sfqten9e7j.css","style"]
+:HL["/_next/static/chunks/3mme9bovqcoru.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"local-ai-ollama-qwen","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":96,"c":"$Q2"}]]
-0:{"b":"wzm8DNiRD7yzJaLOIozeT","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"JDjf9kBvlDJZF1OeD36Bd","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
