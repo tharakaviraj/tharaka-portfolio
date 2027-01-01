@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
+import NewYear2027Intro from './new-year-2027';
 
 export const metadata: Metadata = {
   title: 'Tharaka Viraj Chathuranga | Cybersecurity, AI & Hardware',
@@ -28,5 +29,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#070b12', colorScheme: 'dark' };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><NewYear2027Intro />{children}</body></html>;
 }
